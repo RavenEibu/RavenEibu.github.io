@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agustín Arce Martínez — Monitoring, Linux &amp; Open Source</title>
-  <meta name="description" content="Professional profile and open-source bench of Agustín Arce Martínez (@RavenEibu): IBM Netcool event management, Linux automation, and community tools with zero analytics.">
+  <title>Agustín Arce Martínez — Monitoring, Linux &amp; Systems</title>
+  <meta name="description" content="Agustín Arce Martínez (@RavenEibu). IBM Netcool event management, Linux infrastructure automation, and local-first open-source tools.">
   <link rel="canonical" href="https://raveneibu.github.io/">
-  <meta property="og:title" content="Agustín Arce Martínez — Monitoring, Linux &amp; Open Source">
-  <meta property="og:description" content="Production monitoring by trade. Hardware, talking to Linux. TabPad, Choco Editor, Sony INZONE Buds for Linux, EVA Noctis &amp; more — zero analytics.">
+  <meta property="og:title" content="Agustín Arce Martínez — Monitoring, Linux &amp; Systems">
+  <meta property="og:description" content="IBM Netcool event management, Linux automation, and local-first tools for Linux, Android, and MIDI hardware.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://raveneibu.github.io/">
   <meta property="og:image" content="https://raveneibu.github.io/assets/og-v1.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Agustín Arce Martínez (@RavenEibu) — Open-source tools for Linux, Android and hardware">
+  <meta property="og:image:alt" content="Agustín Arce Martínez (@RavenEibu) — Monitoring, Linux and Systems">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Agustín Arce Martínez — Monitoring, Linux &amp; Open Source">
-  <meta name="twitter:description" content="Enterprise event management, Linux automation, and community tools with zero analytics.">
+  <meta name="twitter:title" content="Agustín Arce Martínez — Monitoring, Linux &amp; Systems">
+  <meta name="twitter:description" content="IBM Netcool event management, Linux automation, and local-first tools.">
   <meta name="twitter:image" content="https://raveneibu.github.io/assets/og-v1.png">
-  <meta name="twitter:image:alt" content="Agustín Arce Martínez (@RavenEibu) — Open-source tools for Linux, Android and hardware">
+  <meta name="twitter:image:alt" content="Agustín Arce Martínez (@RavenEibu) — Monitoring, Linux and Systems">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/tabpad-icon.png">
   <link rel="preload" href="assets/fonts/cormorant-garamond-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/adwaita-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     (() => {
       let t = null;
@@ -53,6 +54,7 @@
       "knowsAbout": ["IBM Netcool", "Linux", "Ansible", "Python", "Open source"],
       "sameAs": [
         "https://github.com/RavenEibu",
+        "https://www.linkedin.com/in/agustin-a-bb52a5226/",
         "https://ko-fi.com/raveneibu",
         "https://cafecito.app/raveneibu"
       ]
@@ -65,28 +67,18 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand" aria-label="RavenEibu home">
-        <svg class="brand-icon" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#07090C"/>
-          <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#2A313C" stroke-width="2.5"/>
-          <g fill="#2A313C">
-            <circle cx="32" cy="18" r="5.5"/><circle cx="18" cy="32" r="5.5"/><circle cx="46" cy="32" r="5.5"/>
-            <circle cx="18" cy="46" r="5.5"/><circle cx="32" cy="46" r="5.5"/><circle cx="46" cy="46" r="5.5"/>
-          </g>
-          <circle cx="18" cy="18" r="5.5" fill="#4CC9F0"/>
-          <circle cx="32" cy="32" r="5.5" fill="#FFB000"/>
-          <circle cx="46" cy="18" r="5.5" fill="#FF6B9A"/>
-        </svg>
-        <span class="brand-name">RavenEibu</span>
-        <span class="brand-code mono">RE-00</span>
+      <a href="#top" class="brand mono" aria-label="RavenEibu home">
+        <span class="prompt-glyph" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">raveneibu</span>
+        <span class="brand-path">/home</span>
       </a>
 
-      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-        <a href="#profile" data-i18n="navProfile">Profile</a>
-        <a href="#bench" data-i18n="navBench">Bench</a>
-        <a href="#index" data-i18n="navIndex">Modules</a>
-        <a href="#skills" data-i18n="navSkills">Skills</a>
-        <a href="#support" data-i18n="navSupport">Support</a>
+      <nav class="nav-links mono" id="primaryNav" aria-label="Primary navigation">
+        <a href="#profile" data-i18n="navProfile">01.profile</a>
+        <a href="#bench" data-i18n="navBench">02.work</a>
+        <a href="#index" data-i18n="navIndex">03.repos</a>
+        <a href="#skills" data-i18n="navSkills">04.stack</a>
+        <a href="#support" data-i18n="navSupport">05.support</a>
       </nav>
 
       <div class="controls">
@@ -104,64 +96,59 @@
         <div class="hero-copy">
           <div class="eyebrow mono">
             <span class="led-dot" style="--led:var(--ok)" aria-hidden="true"></span>
-            <span data-i18n="location">San Luis, Argentina · @RavenEibu</span>
+            <span data-i18n="location">SAN LUIS, AR · @RAVENEIBU</span>
           </div>
 
           <h1 class="hero-name">Agustín Arce Martínez</h1>
-          <p class="hero-signature" data-i18n="heroSignature">Production monitoring by trade. Hardware, talking to Linux.</p>
+          <p class="hero-signature" data-i18n="heroSignature">Event management, Linux infrastructure, and userspace tools.</p>
 
           <p class="hero-lead" data-i18n="heroLead">
-            I work on enterprise event management with IBM Netcool, Linux infrastructure and automation, and I build community-first tools that respect user privacy — zero analytics, zero telemetry, in a world trying to sell everything.
+            I work in production monitoring with IBM Netcool, manage Linux systems with Ansible and ZFS, and build local-first open-source software with no telemetry.
           </p>
 
           <div class="hero-actions">
-            <a href="#bench" class="btn btn-primary" data-i18n="ctaBench">See the bench</a>
+            <a href="#bench" class="btn btn-primary" data-i18n="ctaBench">Selected work</a>
             <a href="cv.html" id="cvHeroLink" class="btn btn-secondary" data-i18n="ctaCv">View CV</a>
             <a href="https://github.com/RavenEibu" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
               <span>GitHub</span>
             </a>
-          </div>
-
-          <div class="readout-strip mono" aria-label="Core engineering readout">
-            <span><em data-i18n="roEvents">EVENTS</em> Netcool / OMNIbus · Impact</span>
-            <span><em data-i18n="roInfra">INFRA</em> Ansible · ZFS · systemd</span>
-            <span><em data-i18n="roCode">CODE</em> Python · C · Kotlin</span>
-            <span><em data-i18n="roAi">AI</em> <span data-i18n="roAiVal">Multi-agent governance</span></span>
+            <a href="https://www.linkedin.com/in/agustin-a-bb52a5226/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &#8599;</a>
           </div>
         </div>
 
-        <aside class="hero-visual" id="matrixLandmark" aria-label="Interactive seeded dot matrix">
-          <div class="screen-panel">
-            <div class="screen-bar mono">
-              <span class="screen-id"><i class="led-dot" style="--led:var(--led-pix)"></i>PIX-02 · MATRIX</span>
-              <button id="reseedBtn" class="screen-btn mono" type="button" title="Generate new dot seed">
-                <span>seed <span id="seedValue">211</span></span>
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v2.6h-2.6"/>
-                </svg>
-              </button>
-            </div>
-            <canvas id="dotCanvas" width="480" height="320" aria-hidden="true"></canvas>
-            <div class="screen-foot mono">
-              <span>SYS · SIG · PIX</span>
-              <span data-i18n="canvasHint">Move pointer or reseed</span>
-            </div>
+        <aside class="term-card mono" aria-label="System profile summary">
+          <div class="term-bar">
+            <span class="term-title"><i class="led-dot" style="--led:var(--led-ok)"></i>raveneibu@bench:~</span>
+            <span class="term-tag">READONLY</span>
+          </div>
+          <div class="term-body">
+            <div class="term-cmd"><span class="t-prompt">$</span> cat profile.toml</div>
+            <dl class="term-kv">
+              <dt>monitoring</dt><dd>IBM Netcool/OMNIbus, Impact (24&times;7)</dd>
+              <dt>infra</dt><dd>Linux, Ansible, Semaphore, ZFS, OCI</dd>
+              <dt>interfaces</dt><dd>uinput, udev, PipeWire, DBus, Web MIDI</dd>
+              <dt>languages</dt><dd>Python, C, Kotlin, Bash, JS, SQL, Java</dd>
+              <dt>education</dt><dd>UTN TUP (2025&ndash;2026)</dd>
+              <dt>public_repos</dt><dd>8 projects · privacy by default</dd>
+              <dt>telemetry</dt><dd class="t-ok">0 trackers · 0 analytics</dd>
+            </dl>
+            <div class="term-cmd term-cmd--foot"><span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 01 / PROFESSIONAL PROFILE & CORE DOMAINS -->
+    <!-- 01 / PROFILE -->
     <section id="profile" class="section">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="section-kicker mono" data-i18n="profileKicker">01 / PROFILE</p>
-            <h2 data-i18n="profileTitle">Experience &amp; core domains</h2>
+            <h2 data-i18n="profileTitle">Practice &amp; experience</h2>
           </div>
           <p class="section-desc" data-i18n="profileDesc">
-            Four areas of practice. Employer and client details are intentionally omitted.
+            Production monitoring, Linux operations, userspace software, and multi-agent workflows.
           </p>
         </div>
 
@@ -170,12 +157,12 @@
             <div class="ledger-code mono"><i class="led-dot" style="--led:var(--sys)"></i><span data-i18n="d1Code">D-01 · EVENTS</span></div>
             <div class="ledger-main">
               <h3 data-i18n="d1Title">Enterprise event management</h3>
-              <p data-i18n="d1Summary">Production engineering and 24&times;7 L2/L3 support on IBM Netcool/OMNIbus and Netcool/Impact for telecom monitoring.</p>
+              <p data-i18n="d1Summary">24&times;7 L2/L3 operations and engineering on IBM Netcool/OMNIbus and Netcool/Impact.</p>
             </div>
             <ul class="ledger-list">
-              <li data-i18n="d1B1">Event correlation, probe rules, ObjectServer SQL and triggers, Impact policies</li>
+              <li data-i18n="d1B1">Event correlation, probe rules, ObjectServer SQL triggers, and Impact policies</li>
               <li data-i18n="d1B2">Mass-outage and seasonal-noise mitigation, automated ticketing workflows</li>
-              <li data-i18n="d1B3">Evidence-backed root-cause analysis, versioned runbooks in GitLab, safe read-only diagnostics</li>
+              <li data-i18n="d1B3">Root-cause analysis, versioned GitLab runbooks, read-only diagnostics</li>
             </ul>
           </article>
 
@@ -183,12 +170,12 @@
             <div class="ledger-code mono"><i class="led-dot" style="--led:var(--sys)"></i><span data-i18n="d2Code">D-02 · INFRA</span></div>
             <div class="ledger-main">
               <h3 data-i18n="d2Title">Linux infrastructure &amp; automation</h3>
-              <p data-i18n="d2Summary">Multi-host fleet administration and Infrastructure-as-Code, with recovery planned before change.</p>
+              <p data-i18n="d2Summary">Multi-host Linux administration and Infrastructure-as-Code with explicit rollback paths.</p>
             </div>
             <ul class="ledger-list">
-              <li data-i18n="d2B1">Ansible, Semaphore, systemd, ZeroTier, OCI cloud VPS</li>
-              <li data-i18n="d2B2">ZFS snapshots, backup and disaster-recovery workflows</li>
-              <li data-i18n="d2B3">Unprivileged-by-default services, narrow udev permissions, verified backups, rollback plans</li>
+              <li data-i18n="d2B1">Ansible, Semaphore, systemd, ZeroTier, and OCI cloud VPS</li>
+              <li data-i18n="d2B2">ZFS snapshots, automated backups, and disaster-recovery procedures</li>
+              <li data-i18n="d2B3">Least-privilege services, narrow udev rules, verified backups before changes</li>
             </ul>
           </article>
 
@@ -196,109 +183,99 @@
             <div class="ledger-code mono"><i class="led-dot" style="--led:var(--sys)"></i><span data-i18n="d3Code">D-03 · SYSTEMS</span></div>
             <div class="ledger-main">
               <h3 data-i18n="d3Title">Systems &amp; application software</h3>
-              <p data-i18n="d3Summary">Userspace tooling that connects devices to Linux, plus desktop, mobile and web interfaces built with zero analytics.</p>
-              <a class="ledger-link mono" href="#index" data-i18n="d3Link">See the modules &darr;</a>
+              <p data-i18n="d3Summary">Userspace tools connecting hardware to Linux, plus native desktop, Android, and browser interfaces.</p>
+              <a class="ledger-link mono" href="#index" data-i18n="d3Link">ls /repos &darr;</a>
             </div>
             <ul class="ledger-list">
               <li data-i18n="d3B1">uinput, libinput, udev, PipeWire, WirePlumber, BlueZ sd-bus, Mutter DBus, hwmon</li>
-              <li data-i18n="d3B2">Android (Material 3), GTK4/libadwaita, Web MIDI/SysEx</li>
-              <li data-i18n="d3B3">Deterministic procedural graphics, pure-black OLED design</li>
+              <li data-i18n="d3B2">Android (Kotlin, Material 3), GNOME (GTK4/libadwaita), Web MIDI/SysEx</li>
+              <li data-i18n="d3B3">Deterministic procedural graphics and pure-black OLED themes</li>
             </ul>
           </article>
 
           <article class="ledger-row">
             <div class="ledger-code mono"><i class="led-dot" style="--led:var(--sys)"></i><span data-i18n="d4Code">D-04 · AI</span></div>
             <div class="ledger-main">
-              <h3 data-i18n="d4Title">AI-orchestrated engineering</h3>
-              <p data-i18n="d4Summary">Provider-neutral multi-agent workflows where output is checked, not trusted.</p>
+              <h3 data-i18n="d4Title">Multi-agent engineering</h3>
+              <p data-i18n="d4Summary">Provider-neutral agent workflows backed by verification gates and versioned context.</p>
             </div>
             <ul class="ledger-list">
-              <li data-i18n="d4B1">Shared context frameworks across Claude, Codex and Gemini</li>
-              <li data-i18n="d4B2">Structured operational governance</li>
-              <li data-i18n="d4B3">Reproducible verification gates</li>
+              <li data-i18n="d4B1">Shared context schemas across Claude, Codex, and Gemini</li>
+              <li data-i18n="d4B2">Operational governance and authority boundaries</li>
+              <li data-i18n="d4B3">Reproducible review and verification checks</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 02 / FLAGSHIP RACK UNITS (CODE-VERIFIED PROOFS) -->
+    <!-- 02 / SELECTED WORK -->
     <section id="bench" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker mono" data-i18n="benchKicker">02 / ON THE BENCH</p>
-            <h2 data-i18n="benchTitle">Flagship Modules</h2>
+            <p class="section-kicker mono" data-i18n="benchKicker">02 / SELECTED WORK</p>
+            <h2 data-i18n="benchTitle">Flagship Projects</h2>
           </div>
           <p class="section-desc" data-i18n="benchDesc">
-            Three interactive hardware bridges &mdash; inspect their actual wire protocol, SysEx write gate, and audio balance directly in the browser.
+            Three hardware-to-software tools built on native protocols and local execution.
           </p>
         </div>
 
-        <!-- UNIT 1: TABPAD (SYS-01) -->
+        <!-- UNIT 1: TABPAD -->
         <article class="unit" data-cat="sys">
           <div class="unit-body">
             <div class="unit-head mono">
               <span class="mod-code"><i class="led-dot" style="--led:var(--cat)"></i>SYS-01</span>
-              <span class="mod-stack">Kotlin · C · uinput</span>
+              <span class="mod-stack">Kotlin · C · MIT</span>
             </div>
             <div class="unit-title-row">
-              <img class="unit-icon" src="assets/tabpad-icon.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+              <img class="unit-icon" src="assets/tabpad-icon.png" alt="" width="44" height="44" loading="lazy" decoding="async">
               <h3>TabPad</h3>
             </div>
-            <p class="unit-problem" data-i18n="tabpadProblem">Your tablet sits idle on the desk; your desktop has no multitouch trackpad.</p>
             <p class="unit-desc" id="tabpadDesc">
-              Turns any Android tablet into a native Linux touchpad recognized directly by <code>libinput</code> and GNOME. Streams 10-finger MT-B snapshots over Wi-Fi UDP (<code>:6970</code>, LAN auto-discovery), USB ADB reverse (<code>:6969</code>), or BlueZ RFCOMM (ch 22), plus a separate media-keys device for edge volume/mute, palm rejection, 1px OLED shift, and OpenRGB return sync (<code>:6742</code>).
+              Turns an Android tablet into a native Linux multitouch trackpad recognized by <code>libinput</code> and GNOME. Streams 10-finger MT-B snapshots over Wi-Fi UDP (<code>:6970</code>, LAN auto-discovery), USB ADB reverse (<code>:6969</code>), or BlueZ RFCOMM (channel 22), with a separate media-keys device for edge volume/mute, palm rejection, 1px OLED pixel-shift, and OpenRGB perimeter sync (<code>:6742</code>).
             </p>
             <dl class="spec-plate mono">
               <dt data-i18n="specTransport">LINK</dt><dd>Wi-Fi UDP :6970 · USB ADB :6969 · BlueZ RFCOMM ch 22</dd>
-              <dt data-i18n="specFrame">FRAME</dt><dd>54 01 &lt;cnt&gt; &lt;flags&gt; + [id:i32LE x:u16LE y:u16LE]</dd>
-              <dt data-i18n="specDisplay">DISPLAY</dt><dd>Pure #000 OLED · 1px shift · OpenRGB :6742</dd>
-              <dt data-i18n="specLicense">LICENSE</dt><dd>MIT</dd>
+              <dt data-i18n="specFrame">WIRE</dt><dd>54 01 &lt;count&gt; &lt;flags&gt; + [id:i32LE x:u16LE y:u16LE]</dd>
+              <dt data-i18n="specInput">LINUX</dt><dd>uinput MT-B (4096&times;2560) + Media Keys · systemd --user</dd>
             </dl>
             <div class="unit-actions">
-              <a class="btn btn-primary" href="https://github.com/RavenEibu/tabpad" target="_blank" rel="noopener noreferrer" aria-label="View TabPad on GitHub" data-i18n="viewGithub">View on GitHub &#8599;</a>
+              <a class="btn btn-primary" href="https://github.com/RavenEibu/tabpad" target="_blank" rel="noopener noreferrer" aria-label="View TabPad on GitHub" data-i18n="viewGithub">GitHub &#8599;</a>
               <button class="btn btn-secondary mono copy-btn" type="button" data-copy="git clone https://github.com/RavenEibu/tabpad.git" data-i18n="copyClone">Copy clone</button>
             </div>
           </div>
 
           <div class="unit-screen">
-            <div class="pad-wrap">
-              <div class="pad-head mono">
-                <span><i class="led-dot" style="--led:var(--led-sys)"></i>TABPAD · PROTOCOL DEMO</span>
-                <span data-i18n="padNote">Simulated Linux uinput frames</span>
-              </div>
-              <canvas id="padCanvas" width="480" height="280" aria-label="Interactive TabPad touch and binary packet demo"></canvas>
-              <div class="fixture-bar mono" role="group" aria-label="TabPad protocol fixture buttons">
-                <button type="button" class="mini-btn" id="fixTouch">ID 7 (4095,2559)</button>
-                <button type="button" class="mini-btn" id="fixRelease">Release</button>
-                <button type="button" class="mini-btn" id="fixVolUp">Vol+</button>
-                <button type="button" class="mini-btn" id="fixVolDown">Vol&minus;</button>
-                <button type="button" class="mini-btn" id="fixMute">Mute</button>
-              </div>
-              <output id="padOut" class="pad-out mono" for="padCanvas">0 contacts — touch/drag or trigger a fixture</output>
-              <div class="hex-readout mono" id="padHex" aria-live="polite">PKT 54 01 00 00 · idle (0 slots)</div>
+            <div class="arch-panel mono">
+              <div class="arch-head"><span><i class="led-dot" style="--led:var(--led-sys)"></i>SIGNAL PATH · SYS-01</span><span>uinput MT-B</span></div>
+              <ol class="arch-flow">
+                <li><strong>Android</strong><span>TouchpadView · unbuffered input · edge volume</span></li>
+                <li><strong>Transport</strong><span>UDP :6970 / ADB TCP :6969 / RFCOMM ch 22</span></li>
+                <li><strong>tabpad-server (C)</strong><span>10-slot ID map · anti-burst drain · OpenRGB :6742</span></li>
+                <li><strong>Linux Kernel</strong><span>/dev/uinput → libinput → GNOME Wayland</span></li>
+              </ol>
+              <div class="arch-foot">PKT 54 01 01 00 07 00 00 00 FF 0F FF 09 · MEDIA 54 01 FE 01/02/03</div>
             </div>
           </div>
         </article>
 
-        <!-- UNIT 2: CHOCO EDITOR (SIG-01) -->
+        <!-- UNIT 2: CHOCO EDITOR -->
         <article class="unit" data-cat="sig">
           <div class="unit-body">
             <div class="unit-head mono">
               <span class="mod-code"><i class="led-dot" style="--led:var(--cat)"></i>SIG-01</span>
-              <span class="mod-stack">HTML · JS · Web MIDI</span>
+              <span class="mod-stack">HTML · JS · GPL-3.0-or-later</span>
             </div>
             <h3>Choco Editor</h3>
-            <p class="unit-problem" data-i18n="chocoProblem">Reprogramming a MIDI footswitch shouldn&#8217;t require a closed mobile app.</p>
             <p class="unit-desc" id="chocoDesc">
-              Unofficial zero-install browser editor for the <strong>M-VAVE Chocolate</strong> MIDI pedal (tested firmware 031, USB <code>4353:4b4d</code>, 12 modes, 1,858 bytes; Plus detected via SysEx). Runs 100% locally with effect pickers for Helix, Quad Cortex, and HeadRush, TOML presets, up to 20 pre-write backups, double-read comparison, and a 2-second readback gate.
+              Unofficial browser-local Web MIDI editor for the <strong>M-VAVE Chocolate</strong> MIDI footswitch (tested firmware 031, USB <code>4353:4b4d</code>, 12 modes, 1,858 bytes; Plus identified via SysEx). Includes preset pickers for Line 6 Helix, Quad Cortex, and HeadRush, TOML import/export, 20 pre-write backups, double-read comparison, diff-only writes, and 2-second post-write readback verification.
             </p>
             <dl class="spec-plate mono">
-              <dt>BUS</dt><dd>Web MIDI SysEx · F0 00 32 (read 0D · write 09 · ack 01)</dd>
-              <dt data-i18n="specSafety">SAFETY</dt><dd>2&times; read compare · 20 backups · Diff-only · 2s readback</dd>
-              <dt data-i18n="specPresets">PRESETS</dt><dd>TOML · Line 6 Helix/HX · Quad Cortex · HeadRush</dd>
-              <dt data-i18n="specLicense">LICENSE</dt><dd>GPL-3.0-or-later</dd>
+              <dt>BUS</dt><dd>Web MIDI API · SysEx F0 00 32 (read 0D · write 09 · ack 01)</dd>
+              <dt data-i18n="specSafety">SAFETY</dt><dd>2&times; read match · 20 backups · approved diff · 2s readback</dd>
+              <dt data-i18n="specPresets">PRESETS</dt><dd>TOML · Helix/HX · Quad Cortex · HeadRush Prime</dd>
             </dl>
             <div class="unit-actions">
               <a class="btn btn-primary" href="https://raveneibu.github.io/choco-editor/" target="_blank" rel="noopener noreferrer" aria-label="Open Choco Editor web app" data-i18n="launchChoco">Open Web App &#8599;</a>
@@ -307,45 +284,20 @@
           </div>
 
           <div class="unit-screen">
-            <div class="pedal-demo" id="pedalDemo">
-              <div class="pedal-mode-bar mono" role="group" aria-label="Choco demo mode">
-                <button type="button" class="mini-btn is-active" data-pedal-view="perf" aria-pressed="true" data-i18n="pedalPerfTab">Performance (A–D)</button>
-                <button type="button" class="mini-btn" data-pedal-view="sysex" aria-pressed="false" data-i18n="pedalSysexTab">Verified Write Flow</button>
-              </div>
-
-              <div id="pedalPerfView">
-                <div class="pedal-top">
-                  <div class="seg-display mono" id="pedalSeg" aria-live="polite">0A</div>
-                  <div class="pedal-meta mono">
-                    <span class="pedal-label">FW 031 · MODE 9 · 161B / SWITCH</span>
-                    <span class="pedal-msg" id="pedalMsg">CH 01 · CC #14 · Bank A (Press)</span>
-                  </div>
-                </div>
-                <div class="pedal-switches" role="group" aria-label="Interactive MIDI footswitches">
-                  <button type="button" class="footswitch is-active" data-seg="0A" data-msg="CH 01 · CC #14 · Bank A (Press)" style="--sw:#4CC9F0" aria-pressed="true"><span class="mono">A</span></button>
-                  <button type="button" class="footswitch" data-seg="0B" data-msg="CH 01 · PC #04 · Lead Snapshot" style="--sw:#FFB000" aria-pressed="false"><span class="mono">B</span></button>
-                  <button type="button" class="footswitch" data-seg="0C" data-msg="CH 01 · CC #64 · Tap Tempo" style="--sw:#3FD66B" aria-pressed="false"><span class="mono">C</span></button>
-                  <button type="button" class="footswitch" data-seg="0D" data-msg="CH 01 · CC #68 · Tuner Toggle" style="--sw:#FF6B9A" aria-pressed="false"><span class="mono">D</span></button>
-                </div>
-              </div>
-
-              <div id="pedalSysexView" hidden>
-                <div class="sysex-steps mono" id="sysexLog" aria-live="polite">
-                  <div><span class="sx-tag">STEP 1/5</span> Double-read 1,858 B via SysEx type 0D &rarr; SHA match OK</div>
-                </div>
-                <div class="hex-readout mono" id="sysexFrame">F0 00 32 0D 00 00 00 00 02 0D 00 00 00 ... F7</div>
-                <div class="fixture-bar mono">
-                  <button type="button" class="mini-btn" id="sysexNext" data-i18n="sysexNextBtn">Next safety gate &rarr;</button>
-                  <button type="button" class="mini-btn" id="sysexReset" data-i18n="sysexResetBtn">Reset</button>
-                </div>
-              </div>
-
-              <div class="pedal-foot mono" data-i18n="pedalHint">Zero MIDI permissions requested here · simulated protocol</div>
+            <div class="arch-panel mono">
+              <div class="arch-head"><span><i class="led-dot" style="--led:var(--led-sig)"></i>WRITE GATE · SIG-01</span><span>USB 4353:4b4d</span></div>
+              <ol class="arch-flow">
+                <li><strong>Double Read</strong><span>SysEx type 0D &times; 2 · verifies identical 1,858 B dump</span></li>
+                <li><strong>Backup Ring</strong><span>Stores local pre-write backup (up to 20 snapshots)</span></li>
+                <li><strong>Diff Plan</strong><span>Writes only approved bytes in documented memory maps</span></li>
+                <li><strong>ACK &amp; Readback</strong><span>Waits 2s after F0 00 32 01 ... F7 and re-verifies dump</span></li>
+              </ol>
+              <div class="arch-foot">ZERO INSTALL · 100% LOCAL BROWSER · NODE SIMULATOR TESTED</div>
             </div>
           </div>
         </article>
 
-        <!-- UNIT 3: SONY INZONE BUDS (SIG-02) -->
+        <!-- UNIT 3: SONY INZONE BUDS -->
         <article class="unit" data-cat="sig">
           <div class="unit-body">
             <div class="unit-head mono">
@@ -353,113 +305,42 @@
               <span class="mod-stack">Python · GTK4 · PipeWire</span>
             </div>
             <h3>Sony INZONE Buds for Linux</h3>
-            <p class="unit-problem" data-i18n="inzoneProblem">Dual Game/Chat USB endpoints work on Windows, but Linux sees raw pro-audio channels.</p>
             <p class="unit-desc" id="inzoneDesc">
-              Unofficial userspace PipeWire/WirePlumber integration for the Sony INZONE Buds PC-mode USB dongle (<code>054c:0ec2</code>). Maps <code>pro-output-1</code> (Game), <code>pro-output-0</code> (Chat), and <code>pro-input-0</code> (Mic) with friendly GNOME names, reversible Chat Boost, native GTK4 mixer, tray icon, and user autoswitch service.
+              Unofficial PipeWire and WirePlumber integration for the Sony INZONE Buds PC-mode USB dongle (<code>054c:0ec2</code>). Exposes simultaneous Game (<code>pro-output-1</code>), Chat (<code>pro-output-0</code>), and Mic (<code>pro-input-0</code>) endpoints with friendly GNOME labels, <code>inzonectl</code> CLI, reversible Chat Boost, native GTK4 mixer, tray icon, and autoswitch user service.
             </p>
             <dl class="spec-plate mono">
               <dt>USB ID</dt><dd>054c:0ec2 (PC Mode · snd_usb_audio pro-audio)</dd>
               <dt>NODES</dt><dd>pro-output-1 (Game) · pro-output-0 (Chat) · pro-input-0 (Mic)</dd>
-              <dt>STACK</dt><dd>PipeWire · WirePlumber · inzonectl · GTK4 · Tray</dd>
-              <dt data-i18n="specLicense">LICENSE</dt><dd>Open source (see repo)</dd>
+              <dt>STACK</dt><dd>PipeWire · WirePlumber · inzonectl · GTK4 · Tray Icon</dd>
             </dl>
             <div class="unit-actions">
-              <a class="btn btn-primary" href="https://github.com/RavenEibu/sony-inzone-buds-linux" target="_blank" rel="noopener noreferrer" aria-label="View Sony INZONE Buds for Linux on GitHub" data-i18n="viewGithub">View on GitHub &#8599;</a>
+              <a class="btn btn-primary" href="https://github.com/RavenEibu/sony-inzone-buds-linux" target="_blank" rel="noopener noreferrer" aria-label="View Sony INZONE Buds for Linux on GitHub" data-i18n="viewGithub">GitHub &#8599;</a>
               <button class="btn btn-secondary mono copy-btn" type="button" data-copy="git clone https://github.com/RavenEibu/sony-inzone-buds-linux.git" data-i18n="copyClone">Copy clone</button>
             </div>
           </div>
 
           <div class="unit-screen">
-            <div class="mixer-panel mono">
-              <div class="mixer-head">
-                <span><i class="led-dot" style="--led:var(--led-sig)"></i>INZONE · 054c:0ec2</span>
-                <span id="balanceReadout">BAL 59 (GAME)</span>
-              </div>
-              <label class="fader-row">
-                <span>GAME</span>
-                <input type="range" id="faderGame" min="0" max="100" value="78" style="--fader:#4CC9F0" aria-label="Game channel volume">
-                <output id="valGame" for="faderGame">78%</output>
-              </label>
-              <label class="fader-row">
-                <span>CHAT</span>
-                <input type="range" id="faderChat" min="0" max="100" value="64" style="--fader:#FFB000" aria-label="Chat channel volume">
-                <output id="valChat" for="faderChat">64%</output>
-              </label>
-              <label class="fader-row">
-                <span>MIC</span>
-                <input type="range" id="faderMic" min="0" max="100" value="88" style="--fader:#3FD66B" aria-label="Microphone gain">
-                <output id="valMic" for="faderMic">88%</output>
-              </label>
-              <div class="fixture-bar">
-                <button type="button" class="mini-btn" id="boostChatBtn" aria-pressed="false" data-i18n="boostChat">Boost Chat (30/70)</button>
-                <button type="button" class="mini-btn" id="fixtureBalBtn">inzonectl 70 45</button>
-              </div>
-              <div class="hex-readout" id="inzoneNodes">pro-output-1 (Game) · pro-output-0 (Chat) · pro-input-0 (Mic)</div>
-              <div class="mixer-foot" data-i18n="mixerHint">Exact audio.py balance scale (0 Chat · 50 Center · 100 Game)</div>
+            <div class="arch-panel mono">
+              <div class="arch-head"><span><i class="led-dot" style="--led:var(--led-sig)"></i>AUDIO GRAPH · SIG-02</span><span>054c:0ec2</span></div>
+              <ol class="arch-flow">
+                <li><strong>USB Dongle</strong><span>snd_usb_audio pinned to pro-audio via WirePlumber</span></li>
+                <li><strong>Endpoints</strong><span>pro-output-1 (Game) · pro-output-0 (Chat) · pro-input-0 (Mic)</span></li>
+                <li><strong>inzonectl</strong><span>Game/Chat balance math · reversible Chat Boost · autoswitch</span></li>
+                <li><strong>Desktop UI</strong><span>GTK4 mixer + StatusNotifierItem tray icon</span></li>
+              </ol>
+              <div class="arch-foot">USERSPACE LAYER · NO CUSTOM KERNEL DRIVER REQUIRED</div>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 03 / SIGNAL PATHS -->
-    <section id="paths" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono" data-i18n="pathsKicker">03 / ARCHITECTURE</p>
-            <h2 data-i18n="pathsTitle">Signal Paths</h2>
-          </div>
-          <p class="section-desc" data-i18n="pathsDesc">
-            Real data paths from hardware to OS layers &mdash; minimal hops, least-privilege runtime services, and explicit safety checks.
-          </p>
-        </div>
-
-        <div class="signal-stack">
-          <div class="signal-group" data-cat="sys">
-            <div class="signal-label mono"><i class="led-dot" style="--led:var(--cat)"></i>SYS-01 · TabPad</div>
-            <ol class="signal-path mono" aria-label="TabPad signal path">
-              <li>Android Touch</li>
-              <li>UDP :6970 / ADB :6969 / RFCOMM</li>
-              <li>tabpad-server (C)</li>
-              <li>uinput MT-B + Media Keys</li>
-              <li>libinput</li>
-              <li>GNOME Wayland</li>
-            </ol>
-          </div>
-
-          <div class="signal-group" data-cat="sig">
-            <div class="signal-label mono"><i class="led-dot" style="--led:var(--cat)"></i>SIG-01 · Choco Editor</div>
-            <ol class="signal-path mono" aria-label="Choco Editor signal path">
-              <li>Browser UI</li>
-              <li>Web MIDI SysEx</li>
-              <li>2&times; Read Compare</li>
-              <li>Auto Backup</li>
-              <li>Approved Diff Write</li>
-              <li>2s Readback</li>
-            </ol>
-          </div>
-
-          <div class="signal-group" data-cat="sig">
-            <div class="signal-label mono"><i class="led-dot" style="--led:var(--cat)"></i>SIG-02 · INZONE Buds</div>
-            <ol class="signal-path mono" aria-label="INZONE Buds signal path">
-              <li>USB 054c:0ec2</li>
-              <li>snd_usb_audio</li>
-              <li>WirePlumber pro-audio</li>
-              <li>Game / Chat / Mic</li>
-              <li>inzonectl &amp; GTK4 Mixer</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / MODULE INDEX (STATIC HTML + CODE-VERIFIED PROOFS) -->
+    <!-- 03 / MODULE INDEX -->
     <section id="index" class="section" tabindex="-1">
       <div class="container">
         <div class="section-head section-head--row">
           <div>
-            <p class="section-kicker mono" data-i18n="indexKicker">04 / MODULE INDEX</p>
+            <p class="section-kicker mono" data-i18n="indexKicker">03 / REPOSITORIES</p>
             <h2 data-i18n="indexTitle">All Public Projects</h2>
           </div>
 
@@ -487,12 +368,11 @@
         <p id="filterStatus" class="filter-status mono" role="status" aria-live="polite"></p>
 
         <ul id="moduleList" class="module-index">
-          <!-- SYS-01 -->
           <li class="mod-row" id="project-tabpad" data-cat="sys">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>SYS-01</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/tabpad" target="_blank" rel="noopener noreferrer">TabPad</a></h3>
-              <p data-project-desc="tabpad">Turn an Android tablet into a native Linux multitouch trackpad over Wi-Fi UDP (:6970), USB ADB (:6969), or Bluetooth RFCOMM, with OLED protection and OpenRGB sync. MIT.</p>
+              <p data-project-desc="tabpad">Android tablet as a native Linux 10-finger multitouch trackpad over Wi-Fi UDP (:6970), USB ADB (:6969), or Bluetooth RFCOMM, with OLED shift and OpenRGB sync. MIT.</p>
             </div>
             <span class="mod-row-stack mono">Kotlin · C</span>
             <div class="mod-row-links mono">
@@ -500,35 +380,11 @@
             </div>
           </li>
 
-          <!-- SYS-02: gnome-scale-duel with Blind Bracket Demo -->
-          <li class="mod-row mod-row--rich" id="project-gnome-scale-duel" data-cat="sys">
+          <li class="mod-row" id="project-gnome-scale-duel" data-cat="sys">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>SYS-02</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/gnome-scale-duel" target="_blank" rel="noopener noreferrer">gnome-scale-duel</a></h3>
-              <p data-project-desc="gnome-scale-duel">GTK4/libadwaita blind tournament for choosing your GNOME/Wayland display scale via live Mutter DisplayConfig transitions (single-monitor), EDID PPI detection, or GSettings text-scaling fallback. MIT.</p>
-
-              <details class="proof-box">
-                <summary class="mono" data-i18n="duelSummary">Try blind 3-scale bracket demo (simulated Mutter DBus)</summary>
-                <div class="duel-demo" id="duelDemo">
-                  <div class="duel-top mono">
-                    <span id="duelRound">Match 1 of 2 · Blind Duel</span>
-                    <button type="button" class="mini-btn" id="duelReset" data-i18n="duelResetBtn">Restart bracket</button>
-                  </div>
-                  <div class="duel-stage" id="duelStage">
-                    <div class="duel-sample" id="duelSample">
-                      <strong class="duel-sample-title">GNOME Settings · Display</strong>
-                      <span>Compare sharpness &amp; UI density without seeing the percentage.</span>
-                    </div>
-                  </div>
-                  <div class="duel-controls mono" id="duelControls">
-                    <button type="button" class="mini-btn" id="duelPrevA">Preview A</button>
-                    <button type="button" class="mini-btn" id="duelPrevB">Preview B</button>
-                    <button type="button" class="mini-btn mini-btn--ok" id="duelPickA">Pick A</button>
-                    <button type="button" class="mini-btn mini-btn--ok" id="duelPickB">Pick B</button>
-                  </div>
-                  <div class="hex-readout mono" id="duelLog" aria-live="polite">Mutter ApplyMonitorsConfig(mode=1 TEST) — previewing candidate A</div>
-                </div>
-              </details>
+              <p data-project-desc="gnome-scale-duel">GTK4/libadwaita blind elimination bracket for comparing GNOME Wayland display scales via live Mutter DisplayConfig transitions (single-monitor), EDID PPI detection, or GSettings text-scaling. MIT.</p>
             </div>
             <span class="mod-row-stack mono">Python · GTK4</span>
             <div class="mod-row-links mono">
@@ -536,24 +392,11 @@
             </div>
           </li>
 
-          <!-- SYS-03: ASUS Mic-Mute LED with State-Machine Proof -->
-          <li class="mod-row mod-row--rich" id="project-asus-microphone-mute-light-driver" data-cat="sys">
+          <li class="mod-row" id="project-asus-microphone-mute-light-driver" data-cat="sys">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>SYS-03</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/asus-microphone-mute-light-driver" target="_blank" rel="noopener noreferrer">ASUS Mic-Mute LED</a></h3>
-              <p data-project-desc="asus-microphone-mute-light-driver">Privileged installer setting a narrow audio-group udev rule plus an unprivileged systemd user watcher (PipeWire/PulseAudio or ALSA fallback) with 0.2s burst coalescing and spinning-listener watchdog. GPL-3.0.</p>
-
-              <details class="proof-box">
-                <summary class="mono" data-i18n="micSummary">Simulate udev permission &amp; LED state machine</summary>
-                <div class="state-demo mono" id="micDemo">
-                  <div class="fixture-bar">
-                    <button type="button" class="mini-btn" id="micToggleMute" aria-pressed="false">Mic: LIVE</button>
-                    <button type="button" class="mini-btn" id="micToggleVol" aria-pressed="false">Vol: 50%</button>
-                    <button type="button" class="mini-btn" id="micTogglePerm" aria-pressed="true">udev audio: GRANTED</button>
-                  </div>
-                  <div class="hex-readout" id="micOut" aria-live="polite">LED OFF (brightness=0) · /sys/class/leds/platform::micmute/brightness · pactl subscribe</div>
-                </div>
-              </details>
+              <p data-project-desc="asus-microphone-mute-light-driver">Installer adding a scoped audio-group udev rule and an unprivileged systemd user watcher (PipeWire/PulseAudio or ALSA) with 0.2s burst coalescing and watchdog. GPL-3.0.</p>
             </div>
             <span class="mod-row-stack mono">Shell · systemd</span>
             <div class="mod-row-links mono">
@@ -561,24 +404,11 @@
             </div>
           </li>
 
-          <!-- SYS-04: ASUS Fan Control with udev/PWM Permission Proof -->
-          <li class="mod-row mod-row--rich" id="project-asus-fan-control-driver" data-cat="sys">
+          <li class="mod-row" id="project-asus-fan-control-driver" data-cat="sys">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>SYS-04</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/asus-fan-control-driver" target="_blank" rel="noopener noreferrer">ASUS Max Fan</a></h3>
-              <p data-project-desc="asus-fan-control-driver">Self-contained Bash installer adding a dedicated fan group and udev rule for asus-nb-wmi hwmon pwm1_enable (toggles 0&harr;2 without root at runtime; model-dependent). GPL-3.0.</p>
-
-              <details class="proof-box">
-                <summary class="mono" data-i18n="fanSummary">Simulate hwmon pwm1_enable toggle &amp; exit codes</summary>
-                <div class="state-demo mono" id="fanDemo">
-                  <div class="fixture-bar">
-                    <button type="button" class="mini-btn" id="fanStateBtn">pwm1_enable: 2 (auto)</button>
-                    <button type="button" class="mini-btn" id="fanGroupBtn" aria-pressed="true">group fan: MEMBER</button>
-                    <button type="button" class="mini-btn mini-btn--ok" id="fanRunBtn">Simulate toggle</button>
-                  </div>
-                  <div class="hex-readout" id="fanOut" aria-live="polite">Ready · /sys/devices/platform/asus-nb-wmi/hwmon/*/pwm1_enable</div>
-                </div>
-              </details>
+              <p data-project-desc="asus-fan-control-driver">Bash installer configuring a dedicated fan group and udev rule for asus-nb-wmi hwmon pwm1_enable to toggle 0&harr;2 without root at runtime (model-dependent). GPL-3.0.</p>
             </div>
             <span class="mod-row-stack mono">Shell · udev</span>
             <div class="mod-row-links mono">
@@ -587,12 +417,11 @@
             </div>
           </li>
 
-          <!-- SIG-01 -->
           <li class="mod-row" id="project-choco-editor" data-cat="sig">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>SIG-01</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/choco-editor" target="_blank" rel="noopener noreferrer">Choco Editor</a></h3>
-              <p data-project-desc="choco-editor">Unofficial browser-local Web MIDI editor for the M-VAVE Chocolate pedal (12 modes, TOML presets, 20 backups, verified SysEx writes). GPL-3.0-or-later.</p>
+              <p data-project-desc="choco-editor">Browser-local Web MIDI editor for the M-VAVE Chocolate pedal: 12 modes, TOML presets, 20 backups, and verified SysEx writes. GPL-3.0-or-later.</p>
             </div>
             <span class="mod-row-stack mono">HTML · Web MIDI</span>
             <div class="mod-row-links mono">
@@ -601,12 +430,11 @@
             </div>
           </li>
 
-          <!-- SIG-02 -->
           <li class="mod-row" id="project-sony-inzone-buds-linux" data-cat="sig">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>SIG-02</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/sony-inzone-buds-linux" target="_blank" rel="noopener noreferrer">Sony INZONE Buds for Linux</a></h3>
-              <p data-project-desc="sony-inzone-buds-linux">Unofficial PipeWire/WirePlumber integration, inzonectl CLI, tray icon, and GTK4 Game/Chat mixer for the Sony INZONE Buds PC-mode USB dongle.</p>
+              <p data-project-desc="sony-inzone-buds-linux">PipeWire/WirePlumber integration, inzonectl CLI, tray icon, and GTK4 Game/Chat mixer for the Sony INZONE Buds PC-mode USB dongle (054c:0ec2).</p>
             </div>
             <span class="mod-row-stack mono">Python · GTK4</span>
             <div class="mod-row-links mono">
@@ -615,35 +443,12 @@
             </div>
           </li>
 
-          <!-- PIX-01: EVA Noctis with Full 28-Theme Explorer -->
           <li class="mod-row mod-row--rich" id="project-eva-noctis" data-cat="pix">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>PIX-01</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/eva-noctis" target="_blank" rel="noopener noreferrer">EVA Noctis</a></h3>
-              <p data-project-desc="eva-noctis">28 Evangelion-inspired Noctis themes for VS Code and 13 terminal/multiplexer exports (Ghostty, Windows Terminal, Termux, Zellij...) — 12 dark, 9 light, 2 high contrast, 5 pure-black OLED. MIT.</p>
-
-              <div class="eva-widget" id="evaWidget">
-                <div class="eva-filter-bar mono" id="evaCats" role="group" aria-label="Filter EVA Noctis themes">
-                  <button type="button" class="mini-btn is-active" data-eva-cat="all" aria-pressed="true">All (28)</button>
-                  <button type="button" class="mini-btn" data-eva-cat="oled" aria-pressed="false">OLED (5)</button>
-                  <button type="button" class="mini-btn" data-eva-cat="dark" aria-pressed="false">Dark (12)</button>
-                  <button type="button" class="mini-btn" data-eva-cat="light" aria-pressed="false">Light (9)</button>
-                  <button type="button" class="mini-btn" data-eva-cat="hc" aria-pressed="false">HC (2)</button>
-                </div>
-                <div class="swatch-row" id="evaSwatches" role="group" aria-label="Select EVA Noctis palette">
-                  <button type="button" class="swatch-btn" aria-pressed="true" data-name="EVA-01 OLED" data-bg="#000000" data-sb="#000000" data-fg="#e4dcf5" data-cur="#39ff14" data-kw="#b98cff" data-st="#ff8a1f" data-cm="#7a6d96" data-fn="#39ff14"><i></i>EVA-01 OLED</button>
-                </div>
-                <div class="eva-editor mono" id="evaTerm" style="--t-bg:#000000;--t-sb:#000000;--t-fg:#e4dcf5;--t-cur:#39ff14;--t-kw:#b98cff;--t-st:#ff8a1f;--t-cm:#7a6d96;--t-fn:#39ff14">
-                  <div class="eva-editor-bar">
-                    <span id="evaTermName">EVA-01 OLED</span>
-                    <span id="evaTermMeta">#000000 · fg #e4dcf5 · cursor #39ff14</span>
-                  </div>
-                  <pre class="eva-code"><code><span class="eva-cm">// real token colors from themes/*.json</span>
-<span class="eva-kw">export function</span> <span class="eva-fn">syncUnit</span>(id: string) {
-  <span class="eva-kw">return</span> <span class="eva-st">"AT-Field nominal"</span>;
-}</code></pre>
-                </div>
-              </div>
+              <p data-project-desc="eva-noctis">28 Evangelion-inspired Noctis color themes for VS Code and 13 terminal/multiplexer exports (12 dark, 9 light, 2 high contrast, 5 pure-black OLED). MIT.</p>
+              <img class="row-preview" src="assets/eva-noctis-preview.png" alt="EVA Noctis EVA-01 OLED syntax theme preview" width="1440" height="840" loading="lazy" decoding="async">
             </div>
             <span class="mod-row-stack mono">VS Code · 13 Terminals</span>
             <div class="mod-row-links mono">
@@ -651,22 +456,12 @@
             </div>
           </li>
 
-          <!-- PIX-02: Pixels Wallpaper Generator with Switchable Canonical Seeds -->
           <li class="mod-row mod-row--rich" id="project-pixels-wallpaper-generator" data-cat="pix">
             <span class="mod-row-code mono"><i class="led-dot" style="--led:var(--cat)"></i>PIX-02</span>
             <div class="mod-row-main">
               <h3><a href="https://github.com/RavenEibu/pixels-wallpaper-generator" target="_blank" rel="noopener noreferrer">Pixels Wallpaper Generator</a></h3>
-              <p data-project-desc="pixels-wallpaper-generator">Deterministic seeded random-walker pixel-art wallpaper generator (7 aspect ratios at 4320p, 48px cells, inverse-distance color blending &amp; rainbow gradients). Source-available (PolyForm Noncommercial 1.0.0).</p>
-
-              <div class="pixels-proof" id="pixelsProof">
-                <div class="fixture-bar mono" role="group" aria-label="Switch Pixels Wallpaper Generator canonical seeds">
-                  <button type="button" class="mini-btn is-active" data-px-seed="211" aria-pressed="true">Seed 211 · 4-Color</button>
-                  <button type="button" class="mini-btn" data-px-seed="7" aria-pressed="false">Seed 7 · Rainbow</button>
-                  <button type="button" class="mini-btn" id="pxCopyCli" data-i18n="copyCli">Copy CLI</button>
-                </div>
-                <img class="row-preview" id="pxImg" src="assets/pixels-preview.png" alt="Seed 211 multi-color pixel art wallpaper generated with Pixels Wallpaper Generator" width="1920" height="1080" loading="lazy" decoding="async">
-                <div class="hex-readout mono" id="pxCli">python wallpaper_generator.py --seed 211 --color "#B388FF,#39FF14,#FF6A00,#00E5FF" --color-seed 5</div>
-              </div>
+              <p data-project-desc="pixels-wallpaper-generator">Seeded random-walker pixel-art wallpaper generator outputting 7 aspect ratios at 4320p (48px cells, multi-color blending, rainbow gradients). PolyForm Noncommercial 1.0.0.</p>
+              <img class="row-preview" src="assets/pixels-preview.png" alt="Pixels Wallpaper Generator seed 211 multi-color preview" width="1920" height="1080" loading="lazy" decoding="async">
             </div>
             <span class="mod-row-stack mono">Python · Pillow</span>
             <div class="mod-row-links mono">
@@ -677,27 +472,27 @@
       </div>
     </section>
 
-    <!-- 05 / SKILLS MATRIX -->
+    <!-- 04 / SKILLS & EDUCATION -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker mono" data-i18n="skillsKicker">05 / SKILLS</p>
-            <h2 data-i18n="skillsTitle">Verified stack</h2>
+            <p class="section-kicker mono" data-i18n="skillsKicker">04 / STACK &amp; EDUCATION</p>
+            <h2 data-i18n="skillsTitle">Technical Stack</h2>
           </div>
           <p class="section-desc" data-i18n="skillsDesc">
-            Grouped by area, with where each one shows. No self-scored percentage bars.
+            Tools and interfaces used in production operations and public repositories.
           </p>
         </div>
 
         <div class="table-wrap">
           <table class="skills-table">
-            <caption class="sr-only" data-i18n="skillsTitle">Verified stack</caption>
+            <caption class="sr-only" data-i18n="skillsTitle">Technical Stack</caption>
             <thead>
               <tr class="mono">
                 <th scope="col" data-i18n="thGroup">Area</th>
                 <th scope="col" data-i18n="thStack">Stack</th>
-                <th scope="col" data-i18n="thWhere">Where it shows</th>
+                <th scope="col" data-i18n="thWhere">Context</th>
               </tr>
             </thead>
             <tbody>
@@ -714,7 +509,7 @@
               <tr>
                 <th scope="row" data-i18n="skInfraArea">Infrastructure</th>
                 <td><ul class="chip-row mono"><li>Ansible</li><li>Semaphore</li><li>systemd</li><li>ZFS</li><li>ZeroTier</li><li>OCI</li><li>GitLab</li></ul></td>
-                <td data-i18n="skInfraWhere">Infrastructure practice</td>
+                <td data-i18n="skInfraWhere">Infrastructure operations</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="skLinuxArea">Linux interfaces</th>
@@ -729,85 +524,76 @@
               <tr>
                 <th scope="row" data-i18n="skAiArea">AI workflows</th>
                 <td><ul class="chip-row mono"><li>Claude</li><li>Codex</li><li>Gemini</li><li>Context frameworks</li><li>Verification gates</li></ul></td>
-                <td data-i18n="skAiWhere">Multi-agent practice</td>
+                <td data-i18n="skAiWhere">Multi-agent orchestration</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
 
-    <!-- 06 / EDUCATION -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono" data-i18n="eduKicker">06 / EDUCATION</p>
-            <h2 data-i18n="eduTitle">Education &amp; continuous training</h2>
-          </div>
+        <div id="education" class="edu-block">
+          <p class="section-kicker mono" data-i18n="eduKicker">EDUCATION</p>
+          <ul class="edu-list">
+            <li class="edu-row">
+              <div>
+                <h3 data-i18n="edu1Title">University Technician in Programming (TUP)</h3>
+                <p>Universidad Tecnológica Nacional (UTN)</p>
+              </div>
+              <span class="edu-status mono" data-i18n="edu1Status">IN PROGRESS · 2025–2026</span>
+            </li>
+            <li class="edu-row">
+              <div>
+                <h3>Java Backend</h3>
+                <p>Talento Tech BA</p>
+              </div>
+              <span class="edu-status mono" data-i18n="edu2Status">TRAINING</span>
+            </li>
+            <li class="edu-row">
+              <div>
+                <h3 data-i18n="edu3Title">Strategic Leadership</h3>
+                <p data-i18n="edu3Inst">Management &amp; leadership coursework</p>
+              </div>
+              <span class="edu-status mono" data-i18n="edu3Status">COURSEWORK</span>
+            </li>
+          </ul>
         </div>
-
-        <ul class="edu-list">
-          <li class="edu-row">
-            <div>
-              <h3 data-i18n="edu1Title">University Technician in Programming (TUP)</h3>
-              <p>Universidad Tecnológica Nacional (UTN)</p>
-            </div>
-            <span class="edu-status mono" data-i18n="edu1Status">IN PROGRESS · 2025–2026</span>
-          </li>
-          <li class="edu-row">
-            <div>
-              <h3>Java Backend</h3>
-              <p>Talento Tech BA</p>
-            </div>
-            <span class="edu-status mono" data-i18n="edu2Status">TRAINING</span>
-          </li>
-          <li class="edu-row">
-            <div>
-              <h3 data-i18n="edu3Title">Strategic Leadership</h3>
-              <p data-i18n="edu3Inst">Management &amp; leadership coursework</p>
-            </div>
-            <span class="edu-status mono" data-i18n="edu3Status">COURSEWORK</span>
-          </li>
-        </ul>
       </div>
     </section>
 
-    <!-- 07 / OPEN SOURCE, PRIVACY & SUPPORT -->
+    <!-- 05 / SUPPORT -->
     <section id="support" class="section section--support">
       <div class="container">
         <div class="support-box">
           <div class="support-copy">
-            <p class="section-kicker mono" data-i18n="supportKicker">07 / COMMUNITY &amp; SUPPORT</p>
-            <h2 data-i18n="supportTitle">Community-first, zero analytics.</h2>
+            <p class="section-kicker mono" data-i18n="supportKicker">05 / OPEN SOURCE &amp; SUPPORT</p>
+            <h2 data-i18n="supportTitle">Local-first software, no telemetry.</h2>
             <p data-i18n="supportDesc">
-              I build tools for the community, open-source or source-available, genuinely respecting user privacy — zero analytics, zero telemetry, zero dark patterns in a world trying to sell everything. If any project saved you time or upgraded your setup, starring a repo or buying a coffee helps keep updates coming.
+              All public repositories are free to inspect and run locally without tracking or analytics. If a tool was useful in your workflow, starring the repository or supporting maintenance helps fund new releases.
             </p>
           </div>
 
           <div class="support-actions">
             <a class="support-btn" href="https://ko-fi.com/raveneibu" target="_blank" rel="noopener noreferrer">
               <span>
-                <strong data-i18n="kofiTitle">Support on Ko-fi (International)</strong>
-                <small data-i18n="kofiSub">USD via PayPal or card · 0% platform fee</small>
+                <strong data-i18n="kofiTitle">Ko-fi (International)</strong>
+                <small data-i18n="kofiSub">USD via PayPal or card</small>
               </span>
-              <span class="mono support-tag">Ko-fi &#8599;</span>
+              <span class="mono support-tag">ko-fi.com &#8599;</span>
             </a>
 
             <a class="support-btn" href="https://cafecito.app/raveneibu" target="_blank" rel="noopener noreferrer">
               <span>
-                <strong data-i18n="cafeTitle">Invitame un Cafecito (Argentina)</strong>
-                <small data-i18n="cafeSub">Local support in ARS via Mercado Pago</small>
+                <strong data-i18n="cafeTitle">Cafecito (Argentina)</strong>
+                <small data-i18n="cafeSub">ARS via Mercado Pago</small>
               </span>
-              <span class="mono support-tag">Cafecito &#8599;</span>
+              <span class="mono support-tag">cafecito.app &#8599;</span>
             </a>
 
             <a class="support-btn" href="https://github.com/RavenEibu" target="_blank" rel="noopener noreferrer">
               <span>
-                <strong data-i18n="ghSupportTitle">Follow &amp; Star on GitHub</strong>
-                <small data-i18n="ghSupportSub">Source code, releases, and issue trackers</small>
+                <strong data-i18n="ghSupportTitle">GitHub (@RavenEibu)</strong>
+                <small data-i18n="ghSupportSub">Source code, releases, and issues</small>
               </span>
-              <span class="mono support-tag">GitHub &#8599;</span>
+              <span class="mono support-tag">github.com &#8599;</span>
             </a>
           </div>
         </div>
@@ -818,7 +604,7 @@
   <footer class="footer">
     <div class="container footer-inner mono">
       <span>&copy; <span id="year">2026</span> Agustín Arce Martínez (<a href="https://github.com/RavenEibu" target="_blank" rel="noopener noreferrer">@RavenEibu</a>)</span>
-      <span data-i18n="footerNote">Hosted on GitHub Pages · Zero analytics · Self-hosted fonts</span>
+      <span data-i18n="footerNote">GitHub Pages · Self-hosted fonts · Zero analytics</span>
     </div>
   </footer>
 
