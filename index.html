@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="oled">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RavenEibu — Open-Source Tools for Linux, Android &amp; Hardware</title>
+  <meta name="description" content="Portfolio of Agustín Arce Martínez (RavenEibu). Free, open-source tools bridging Linux, Android, audio/MIDI hardware, and desktop interfaces.">
+  <meta property="og:title" content="RavenEibu — Open-Source Linux, Android &amp; Hardware Tools">
+  <meta property="og:description" content="TabPad, Choco Editor, Sony INZONE Buds for Linux, EVA Noctis, gnome-scale-duel, and more free open-source projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://raveneibu.github.io/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="RavenEibu home">
+        <span class="brand-mark" aria-hidden="true">RE</span>
+        <span class="brand-name">RavenEibu</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#featured" data-i18n="navFeatured">Featured</a>
+        <a href="#projects" data-i18n="navProjects">All Projects</a>
+        <a href="#stack" data-i18n="navStack">Craft</a>
+        <a href="#support" data-i18n="navSupport">Support</a>
+      </nav>
+
+      <div class="controls">
+        <button id="langToggle" class="ctrl-btn mono" type="button" aria-label="Switch language">ES</button>
+        <button id="themeToggle" class="ctrl-btn mono" type="button" aria-label="Switch color theme">OLED</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow mono">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="location">San Luis, Argentina · Open Source</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">Free tools bridging Linux, Android &amp; hardware.</h1>
+
+          <p class="hero-sub" data-i18n="heroSub">
+            I&rsquo;m <strong>Agustín Arce Martínez</strong> (<span class="mono">RavenEibu</span>). I build scratch-your-own-itch software: low-latency virtual input drivers, Web MIDI pedal editors, PipeWire audio integrations, and pure-black OLED themes &mdash; all 100% open source.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#featured" class="btn btn-primary" data-i18n="ctaExplore">Explore projects</a>
+            <a href="https://github.com/RavenEibu" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <span>github.com/RavenEibu</span>
+            </a>
+            <a href="https://raveneibu.github.io/choco-editor/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="ctaChoco">
+              Try Choco Editor &#8599;
+            </a>
+          </div>
+
+          <dl class="hero-metrics mono">
+            <div>
+              <dt data-i18n="metricRepos">Public projects</dt>
+              <dd>8</dd>
+            </div>
+            <div>
+              <dt data-i18n="metricFocus">Core focus</dt>
+              <dd>Linux · Android · MIDI</dd>
+            </div>
+            <div>
+              <dt data-i18n="metricLicense">License ethos</dt>
+              <dd>100% Free &amp; OSS</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-visual" aria-label="Interactive dot matrix preview">
+          <div class="matrix-card">
+            <div class="matrix-header mono">
+              <span class="matrix-title">pixels://matrix</span>
+              <button id="reseedBtn" class="seed-btn mono" type="button" title="Generate new seed">
+                seed <span id="seedValue">211</span> &#8635;
+              </button>
+            </div>
+            <canvas id="dotCanvas" width="480" height="320" aria-hidden="true"></canvas>
+            <div class="matrix-footer mono">
+              <span class="tag-live"><i class="led"></i> uinput · WebMIDI · PipeWire</span>
+              <span data-i18n="canvasHint">Click seed to mutate</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono" data-i18n="featuredKicker">01 / FLAGSHIPS</p>
+            <h2 data-i18n="featuredTitle">Featured Projects</h2>
+          </div>
+          <p class="section-desc" data-i18n="featuredDesc">
+            The main tools I actively build and maintain &mdash; engineered for low latency, safety, and native system integration.
+          </p>
+        </div>
+
+        <div class="featured-grid">
+          <!-- Featured 1: TabPad -->
+          <article class="feature-card feature-card--wide">
+            <div class="feature-media feature-media--tabpad">
+              <img src="assets/tabpad-icon.png" alt="TabPad Neon RGB Glass icon" width="128" height="128" loading="eager">
+              <div class="telemetry-strip mono">
+                <span>Wi-Fi UDP ~1.7ms</span>
+                <span>USB &lt;1ms</span>
+                <span>10-finger MT-B</span>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="card-top">
+                <span class="pill pill--accent mono" data-i18n="badgeHardware">Android + Linux</span>
+                <span class="lang-tag mono"><i class="lang-dot" style="--c:#A97BFF"></i>Kotlin &amp; C</span>
+              </div>
+              <h3>TabPad</h3>
+              <p data-i18n="tabpadDesc">
+                Turns any Android tablet into a plug-and-play native Linux multitouch touchpad recognized by <code>libinput</code> and GNOME. Supports ultra-low-latency Wi-Fi UDP with LAN auto-discovery, USB via ADB, and Bluetooth RFCOMM fallback, plus edge volume/mute gestures, palm rejection, imperceptible OLED pixel-shift, and live OpenRGB perimeter sync.
+              </p>
+              <ul class="chip-list mono">
+                <li>uinput Protocol B</li>
+                <li>BlueZ sd-bus</li>
+                <li>Material 3</li>
+                <li>OpenRGB :6742</li>
+                <li>OLED Anti Burn-in</li>
+              </ul>
+              <div class="card-actions">
+                <a class="link-btn" href="https://github.com/RavenEibu/tabpad" target="_blank" rel="noopener noreferrer" data-i18n="viewCode">View on GitHub &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 2: Choco Editor -->
+          <article class="feature-card">
+            <div class="feature-media feature-media--pedal" aria-hidden="true">
+              <svg class="pedal-svg" viewBox="0 0 320 120" fill="none">
+                <rect x="12" y="16" width="296" height="88" rx="14" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" fill="currentColor" fill-opacity="0.03"/>
+                <rect x="28" y="28" width="52" height="22" rx="4" fill="#18080a" stroke="#ff3b30" stroke-opacity="0.6"/>
+                <text x="54" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#ff453a">0A</text>
+                <g transform="translate(0, 6)">
+                  <circle cx="54" cy="72" r="14" stroke="#22d3ee" stroke-width="1.5" fill="#22d3ee" fill-opacity="0.1"/>
+                  <circle cx="54" cy="72" r="5" fill="#22d3ee"/>
+                  <circle cx="124" cy="72" r="14" stroke="#a855f7" stroke-width="1.5" fill="#a855f7" fill-opacity="0.1"/>
+                  <circle cx="124" cy="72" r="5" fill="#a855f7"/>
+                  <circle cx="196" cy="72" r="14" stroke="#39ff14" stroke-width="1.5" fill="#39ff14" fill-opacity="0.1"/>
+                  <circle cx="196" cy="72" r="5" fill="#39ff14"/>
+                  <circle cx="266" cy="72" r="14" stroke="#f59e0b" stroke-width="1.5" fill="#f59e0b" fill-opacity="0.1"/>
+                  <circle cx="266" cy="72" r="5" fill="#f59e0b"/>
+                </g>
+                <text x="114" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.55">WEB MIDI · SYSEX · VERIFIED WRITE</text>
+              </svg>
+            </div>
+            <div class="feature-body">
+              <div class="card-top">
+                <span class="pill pill--live mono" data-i18n="badgeLiveApp">Live Web App</span>
+                <span class="lang-tag mono"><i class="lang-dot" style="--c:#e34c26"></i>HTML / Web MIDI</span>
+              </div>
+              <h3>Choco Editor</h3>
+              <p data-i18n="chocoDesc">
+                Unofficial zero-install browser editor for the <strong>M-VAVE Chocolate</strong> MIDI footswitch. Runs 100% locally via Web MIDI &amp; SysEx with built-in effect pickers (Helix, Quad Cortex, HeadRush), double-read verification, automatic backups, and safe diff-only writes.
+              </p>
+              <ul class="chip-list mono">
+                <li>Web MIDI API</li>
+                <li>SysEx Protocol</li>
+                <li>Zero Install</li>
+                <li>GPL-3.0</li>
+              </ul>
+              <div class="card-actions">
+                <a class="link-btn link-btn--primary" href="https://raveneibu.github.io/choco-editor/" target="_blank" rel="noopener noreferrer" data-i18n="launchApp">Open Web App &#8599;</a>
+                <a class="link-btn" href="https://github.com/RavenEibu/choco-editor" target="_blank" rel="noopener noreferrer" data-i18n="sourceCode">Source &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 3: Sony INZONE Buds for Linux -->
+          <article class="feature-card">
+            <div class="feature-media feature-media--audio" aria-hidden="true">
+              <div class="mixer-demo mono">
+                <div class="mixer-row">
+                  <span>GAME</span>
+                  <div class="bar"><i style="width:78%; --bar:#22d3ee"></i></div>
+                  <span>78%</span>
+                </div>
+                <div class="mixer-row">
+                  <span>CHAT</span>
+                  <div class="bar"><i style="width:62%; --bar:#a855f7"></i></div>
+                  <span>62%</span>
+                </div>
+                <div class="mixer-row">
+                  <span>MIC</span>
+                  <div class="bar"><i style="width:88%; --bar:#39ff14"></i></div>
+                  <span>88%</span>
+                </div>
+                <div class="mixer-foot">USB 054c:0ec2 · PipeWire · Arch &amp; Debian</div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="card-top">
+                <span class="pill mono" data-i18n="badgeAudio">Linux Audio</span>
+                <span class="lang-tag mono"><i class="lang-dot" style="--c:#3572A5"></i>Python &amp; GTK4</span>
+              </div>
+              <h3>Sony INZONE Buds for Linux</h3>
+              <p data-i18n="inzoneDesc">
+                Userspace PipeWire/WirePlumber integration for the Sony INZONE Buds PC-mode USB dongle. Exposes simultaneous Game, Chat, and Mic endpoints with friendly GNOME names, linked hardware volume keys preserving Game/Chat balance, a native GTK4 mixer, tray icon, and CI-built Arch &amp; Debian packages.
+              </p>
+              <ul class="chip-list mono">
+                <li>PipeWire</li>
+                <li>WirePlumber</li>
+                <li>GTK4 Mixer</li>
+                <li>Arch / .deb CI</li>
+              </ul>
+              <div class="card-actions">
+                <a class="link-btn" href="https://github.com/RavenEibu/sony-inzone-buds-linux" target="_blank" rel="noopener noreferrer" data-i18n="viewCode">View on GitHub &#8599;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="section-kicker mono" data-i18n="catalogKicker">02 / CATALOG</p>
+            <h2 data-i18n="catalogTitle">All Public Projects</h2>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All (8)</button>
+            <button class="filter-btn" data-filter="linux" role="tab" aria-selected="false" data-i18n="filterLinux">Linux &amp; Hardware</button>
+            <button class="filter-btn" data-filter="audio" role="tab" aria-selected="false" data-i18n="filterAudio">Audio &amp; MIDI</button>
+            <button class="filter-btn" data-filter="visuals" role="tab" aria-selected="false" data-i18n="filterVisuals">Visuals &amp; Themes</button>
+          </div>
+        </div>
+
+        <div id="projectGrid" class="project-grid"></div>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono" data-i18n="stackKicker">03 / CRAFT</p>
+            <h2 data-i18n="stackTitle">How I Build</h2>
+          </div>
+          <p class="section-desc" data-i18n="stackDesc">
+            Small, dependable tools that talk directly to the OS and hardware &mdash; avoiding heavy abstractions when native interfaces do it better.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-card">
+            <span class="craft-num mono">01</span>
+            <h3 data-i18n="craft1Title">Linux &amp; Hardware Internals</h3>
+            <p data-i18n="craft1Desc">Userspace input and hardware bridges using <code>uinput</code>, <code>udev</code>, <code>systemd</code> user services, <code>hwmon</code>, <code>asus-nb-wmi</code>, BlueZ <code>sd-bus</code>, and Mutter DBus.</p>
+          </div>
+          <div class="craft-card">
+            <span class="craft-num mono">02</span>
+            <h3 data-i18n="craft2Title">Low-Latency Protocols &amp; Audio</h3>
+            <p data-i18n="craft2Desc">Real-time UDP/TCP transports, Web MIDI with SysEx verification, PipeWire &amp; WirePlumber audio routing, and OpenRGB SDK synchronization.</p>
+          </div>
+          <div class="craft-card">
+            <span class="craft-num mono">03</span>
+            <h3 data-i18n="craft3Title">Native Interfaces &amp; OLED Design</h3>
+            <p data-i18n="craft3Desc">Android Kotlin (Material 3), GNOME GTK4/libadwaita apps, pure-black OLED themes, and deterministic procedural visuals in Python.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section section--support">
+      <div class="container">
+        <div class="support-box">
+          <div class="support-copy">
+            <p class="section-kicker mono" data-i18n="supportKicker">04 / OPEN SOURCE</p>
+            <h2 data-i18n="supportTitle">Free forever, built for the community.</h2>
+            <p data-i18n="supportDesc">
+              Every tool on this page is open source on GitHub with no paywalls or telemetry. If TabPad, Choco Editor, or any other project saved you time or upgraded your setup, starring a repo or supporting development helps keep updates coming.
+            </p>
+          </div>
+          <div id="supportActions" class="support-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <span>&copy; <span id="year"></span> Agustín Arce Martínez (<a href="https://github.com/RavenEibu" target="_blank" rel="noopener noreferrer">@RavenEibu</a>)</span>
+      <span data-i18n="footerNote">Hosted on GitHub Pages · Zero trackers</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
