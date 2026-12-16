@@ -117,26 +117,58 @@
           </div>
         </div>
 
-        <aside class="term-card mono" aria-label="Profile summary">
+        <aside class="term-card mono" id="termCard" aria-label="Interactive profile terminal">
           <div class="term-bar">
-            <span class="term-title"><i class="led-dot" style="--led:var(--led-ok)"></i>raveneibu@bench:~</span>
-            <span class="term-tag">READONLY</span>
+            <span class="term-title"><i class="led-dot" style="--led:var(--led-ok)"></i>raveneibu@profile:~</span>
+            <span class="term-bar-right">
+              <a href="profile.toml" class="term-tag term-tag--link" target="_blank" rel="noopener">raw .toml &#8599;</a>
+              <span class="term-tag">TTY</span>
+            </span>
           </div>
-          <div class="term-body">
-            <div class="term-cmd"><span class="t-prompt">$</span> cat profile.toml</div>
-            <dl class="term-kv">
-              <dt>role</dt><dd>Developer Team Leader · Avanzit (lead since 2020)</dd>
-              <dt>netcool</dt><dd>Probes &rarr; Collection &rarr; Aggregation &rarr; Impact</dd>
-              <dt>data</dt><dd>Oracle Database, MySQL, ObjectServer SQL</dd>
-              <dt>systems</dt><dd>RHEL, Solaris, Linux, ZFS NAS, ZeroTier mesh</dd>
-              <dt>hardening</dt><dd>Ansible Vault, ZeroTier-only SSH, scoped udev</dd>
-              <dt>languages</dt><dd>Python, Bash, Perl, Rust, C, Kotlin, Java, JS</dd>
-              <dt>building</dt><dd>Auctor (27B+ LLMs) · Specula · OxideMD</dd>
-              <dt>spoken</dt><dd>Spanish (native) · English (full professional)</dd>
-              <dt>education</dt><dd>UTN · TUP (2025&ndash;2027)</dd>
-              <dt>telemetry</dt><dd class="t-ok">0 trackers · 0 analytics</dd>
-            </dl>
-            <div class="term-cmd term-cmd--foot"><span class="t-prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
+          <div class="term-body" id="termBody">
+            <div class="term-out" id="termOut" role="log" aria-live="polite">
+              <div class="term-entry">
+                <div class="term-cmd"><span class="t-prompt">$</span> cat profile.toml</div>
+                <pre class="term-toml"><span class="tk-sec">[profile]</span>
+<span class="tk-key">name</span> <span class="tk-op">=</span> <span class="tk-str">"Agustín Arce Martínez"</span>
+<span class="tk-key">role</span> <span class="tk-op">=</span> <span class="tk-str">"Developer Team Leader"</span>
+<span class="tk-key">company</span> <span class="tk-op">=</span> <span class="tk-str">"Avanzit Tecnología S.A."</span>
+<span class="tk-key">lead_since</span> <span class="tk-op">=</span> <span class="tk-val">2020</span>
+<span class="tk-key">reports</span> <span class="tk-op">=</span> { <span class="tk-key">peak</span> <span class="tk-op">=</span> <span class="tk-val">5</span>, <span class="tk-key">current</span> <span class="tk-op">=</span> <span class="tk-val">2</span> }
+<span class="tk-key">location</span> <span class="tk-op">=</span> <span class="tk-str">"San Luis, AR"</span>
+<span class="tk-key">spoken</span> <span class="tk-op">=</span> [<span class="tk-str">"es (native)"</span>, <span class="tk-str">"en (professional)"</span>]
+
+<span class="tk-sec">[stack]</span>
+<span class="tk-key">netcool</span> <span class="tk-op">=</span> [<span class="tk-str">"Probes"</span>, <span class="tk-str">"ObjectServer"</span>, <span class="tk-str">"Impact"</span>]
+<span class="tk-key">data</span> <span class="tk-op">=</span> [<span class="tk-str">"Oracle"</span>, <span class="tk-str">"MySQL"</span>, <span class="tk-str">"ObjectServer SQL"</span>]
+<span class="tk-key">systems</span> <span class="tk-op">=</span> [<span class="tk-str">"RHEL"</span>, <span class="tk-str">"Solaris"</span>, <span class="tk-str">"Linux"</span>, <span class="tk-str">"ZFS"</span>, <span class="tk-str">"ZeroTier"</span>]
+<span class="tk-key">hardening</span> <span class="tk-op">=</span> [<span class="tk-str">"Ansible Vault"</span>, <span class="tk-str">"ZeroTier SSH"</span>, <span class="tk-str">"udev"</span>]
+<span class="tk-key">languages</span> <span class="tk-op">=</span> [<span class="tk-str">"Python"</span>, <span class="tk-str">"Bash"</span>, <span class="tk-str">"Perl"</span>, <span class="tk-str">"Rust"</span>, <span class="tk-str">"C"</span>, <span class="tk-str">"Kotlin"</span>, <span class="tk-str">"Java"</span>, <span class="tk-str">"JS"</span>]
+
+<span class="tk-sec">[building]</span>
+<span class="tk-key">flagship</span> <span class="tk-op">=</span> <span class="tk-str">"Auctor"</span>
+<span class="tk-key">tools</span> <span class="tk-op">=</span> [<span class="tk-str">"Specula"</span>, <span class="tk-str">"OxideMD"</span>]
+<span class="tk-key">education</span> <span class="tk-op">=</span> <span class="tk-str">"UTN · TUP (2025-2027)"</span>
+
+<span class="tk-sec">[site]</span>
+<span class="tk-key">trackers</span> <span class="tk-op">=</span> <span class="tk-val">0</span>
+<span class="tk-key">analytics</span> <span class="tk-op">=</span> <span class="tk-val">false</span></pre>
+              </div>
+            </div>
+            <form class="term-form" id="termForm" autocomplete="off">
+              <label class="t-prompt" for="termInput">$</label>
+              <input id="termInput" class="term-input mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="help" aria-label="Type a terminal command">
+            </form>
+          </div>
+          <div class="term-hints" aria-label="Quick terminal commands">
+            <button type="button" class="term-chip" data-term-cmd="help">help</button>
+            <button type="button" class="term-chip" data-term-cmd="ls">ls</button>
+            <button type="button" class="term-chip" data-term-cmd="cat profile.toml">profile</button>
+            <button type="button" class="term-chip" data-term-cmd="auctor">auctor</button>
+            <button type="button" class="term-chip" data-term-cmd="projects">projects</button>
+            <button type="button" class="term-chip" data-term-cmd="cv">cv</button>
+            <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
+            <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
           </div>
         </aside>
       </div>

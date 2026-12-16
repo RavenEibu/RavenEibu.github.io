@@ -1,0 +1,24 @@
+[profile]
+name = "Agustín Arce Martínez"
+role = "Developer Team Leader"
+company = "Avanzit Tecnología S.A."
+lead_since = 2020
+reports = { peak = 5, current = 2 }
+location = "San Luis, AR"
+spoken = ["es (native)", "en (professional)"]
+
+[stack]
+netcool = ["Probes", "ObjectServer", "Impact"]
+data = ["Oracle", "MySQL", "ObjectServer SQL"]
+systems = ["RHEL", "Solaris", "Linux", "ZFS", "ZeroTier"]
+hardening = ["Ansible Vault", "ZeroTier SSH", "udev"]
+languages = ["Python", "Bash", "Perl", "Rust", "C", "Kotlin", "Java", "JS"]
+
+[building]
+flagship = "Auctor"
+tools = ["Specula", "OxideMD"]
+education = "UTN · TUP (2025-2027)"
+
+[site]
+trackers = 0
+analytics = false

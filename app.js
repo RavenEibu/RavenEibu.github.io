@@ -631,5 +631,422 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* Interactive hero pseudo-terminal */
+  const termBody = document.getElementById("termBody");
+  const termOut = document.getElementById("termOut");
+  const termForm = document.getElementById("termForm");
+  const termInput = document.getElementById("termInput");
+
+  if (termBody && termOut && termForm && termInput) {
+    const PROFILE_TOML_LINES = [
+      ["sec", "[profile]"],
+      ["kv", "name", '"Agustín Arce Martínez"'],
+      ["kv", "role", '"Developer Team Leader"'],
+      ["kv", "company", '"Avanzit Tecnología S.A."'],
+      ["kv-val", "lead_since", "2020"],
+      ["raw", "reports", '{ peak = 5, current = 2 }'],
+      ["kv", "location", '"San Luis, AR"'],
+      ["kv-arr", "spoken", ['"es (native)"', '"en (professional)"']],
+      ["blank"],
+      ["sec", "[stack]"],
+      ["kv-arr", "netcool", ['"Probes"', '"ObjectServer"', '"Impact"']],
+      ["kv-arr", "data", ['"Oracle"', '"MySQL"', '"ObjectServer SQL"']],
+      ["kv-arr", "systems", ['"RHEL"', '"Solaris"', '"Linux"', '"ZFS"', '"ZeroTier"']],
+      ["kv-arr", "hardening", ['"Ansible Vault"', '"ZeroTier SSH"', '"udev"']],
+      ["kv-arr", "languages", ['"Python"', '"Bash"', '"Perl"', '"Rust"', '"C"', '"Kotlin"', '"Java"', '"JS"']],
+      ["blank"],
+      ["sec", "[building]"],
+      ["kv", "flagship", '"Auctor"'],
+      ["kv-arr", "tools", ['"Specula"', '"OxideMD"']],
+      ["kv", "education", '"UTN · TUP (2025-2027)"'],
+      ["blank"],
+      ["sec", "[site]"],
+      ["kv-val", "trackers", "0"],
+      ["kv-val", "analytics", "false"]
+    ];
+
+    const STACK_TOML_LINES = [
+      ["sec", "[production]"],
+      ["kv-arr", "monitoring", ['"IBM Netcool / OMNIbus"', '"Impact"', '"Probes"']],
+      ["kv-arr", "databases", ['"Oracle"', '"MySQL"', '"ObjectServer SQL"']],
+      ["kv-arr", "os", ['"RHEL"', '"Solaris"', '"Linux"']],
+      ["blank"],
+      ["sec", "[infrastructure]"],
+      ["kv-arr", "storage_net", ['"ZFS"', '"ZeroTier"', '"Ansible Vault"']],
+      ["kv-arr", "ai_systems", ['"Auctor"', '"BYO-AI"', '"Local 27B+ LLMs"']],
+      ["kv-arr", "languages", ['"Rust"', '"Python"', '"C"', '"Bash"', '"Kotlin"']]
+    ];
+
+    const PROJECTS_LIST = [
+      ["SYS-01", "TabPad", "Android tablet -> native Linux multitouch trackpad", "https://github.com/RavenEibu/tabpad"],
+      ["SIG-01", "Choco Editor", "Zero-install Web MIDI editor for M-VAVE Chocolate", "https://raveneibu.github.io/choco-editor/"],
+      ["SIG-02", "Sony INZONE Buds", "PipeWire integration & GTK4 Game/Chat mixer", "https://github.com/RavenEibu/sony-inzone-buds-linux"],
+      ["PIX-01", "EVA Noctis", "28 Evangelion-inspired Noctis themes (5 OLED)", "https://github.com/RavenEibu/eva-noctis"],
+      ["SYS-02", "gnome-scale-duel", "Blind GNOME Wayland scale tournament (Mutter DBus)", "https://github.com/RavenEibu/gnome-scale-duel"],
+      ["PIX-02", "Pixels Wallpaper", "Deterministic seeded 8K pixel-art generator", "https://github.com/RavenEibu/pixels-wallpaper-generator"],
+      ["SYS-03", "ASUS Mic-Mute LED", "Unprivileged systemd service for ASUS mic LED", "https://github.com/RavenEibu/asus-microphone-mute-light-driver"],
+      ["SYS-04", "ASUS Max Fan", "Unprivileged PWM max-fan toggle via udev", "https://github.com/RavenEibu/asus-fan-control-driver"]
+    ];
+
+    const VIRTUAL_FILES = [
+      "profile.toml",
+      "auctor.md",
+      "stack.toml",
+      "projects.txt",
+      "contact.txt",
+      "cv-en.pdf",
+      "cv-es.pdf"
+    ];
+
+    const BASE_CMDS = [
+      "help", "ls", "ll", "cat", "profile", "auctor", "stack",
+      "projects", "cv", "contact", "whoami", "uname", "pwd",
+      "theme", "lang", "clear"
+    ];
+
+    const history = ["cat profile.toml"];
+    let histIdx = history.length;
+
+    function span(cls, text) {
+      const s = document.createElement("span");
+      if (cls) s.className = cls;
+      s.textContent = text;
+      return s;
+    }
+
+    function link(href, text, external) {
+      const a = document.createElement("a");
+      a.className = "tk-link";
+      a.href = href;
+      a.textContent = text;
+      if (external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      return a;
+    }
+
+    function renderTomlPre(specLines) {
+      const pre = document.createElement("pre");
+      pre.className = "term-toml";
+      specLines.forEach((row, idx) => {
+        if (idx > 0) pre.appendChild(document.createTextNode("\n"));
+        const type = row[0];
+        if (type === "blank") return;
+        if (type === "sec") {
+          pre.appendChild(span("tk-sec", row[1]));
+        } else if (type === "kv") {
+          pre.appendChild(span("tk-key", row[1]));
+          pre.appendChild(span("tk-op", " = "));
+          pre.appendChild(span("tk-str", row[2]));
+        } else if (type === "kv-val") {
+          pre.appendChild(span("tk-key", row[1]));
+          pre.appendChild(span("tk-op", " = "));
+          pre.appendChild(span("tk-val", row[2]));
+        } else if (type === "kv-arr") {
+          pre.appendChild(span("tk-key", row[1]));
+          pre.appendChild(span("tk-op", " = ["));
+          row[2].forEach((item, i) => {
+            if (i > 0) pre.appendChild(span("tk-op", ", "));
+            pre.appendChild(span("tk-str", item));
+          });
+          pre.appendChild(span("tk-op", "]"));
+        } else if (type === "raw") {
+          pre.appendChild(span("tk-key", row[1]));
+          pre.appendChild(span("tk-op", " = { "));
+          pre.appendChild(span("tk-key", "peak"));
+          pre.appendChild(span("tk-op", " = "));
+          pre.appendChild(span("tk-val", "5"));
+          pre.appendChild(span("tk-op", ", "));
+          pre.appendChild(span("tk-key", "current"));
+          pre.appendChild(span("tk-op", " = "));
+          pre.appendChild(span("tk-val", "2"));
+          pre.appendChild(span("tk-op", " }"));
+        }
+      });
+      return pre;
+    }
+
+    function appendEntry(cmdText, bodyNode) {
+      const entry = document.createElement("div");
+      entry.className = "term-entry";
+      const cmdLine = document.createElement("div");
+      cmdLine.className = "term-cmd";
+      cmdLine.appendChild(span("t-prompt", "$"));
+      cmdLine.appendChild(document.createTextNode(cmdText));
+      entry.appendChild(cmdLine);
+      if (bodyNode) entry.appendChild(bodyNode);
+      termOut.appendChild(entry);
+      termOut.scrollTop = termOut.scrollHeight;
+    }
+
+    function textPre(text, cls) {
+      const pre = document.createElement("pre");
+      pre.className = "term-pre";
+      if (cls) pre.appendChild(span(cls, text));
+      else pre.textContent = text;
+      return pre;
+    }
+
+    function renderAuctor() {
+      const pre = document.createElement("pre");
+      pre.className = "term-pre";
+      pre.appendChild(span("tk-sec", "# Auctor (flagship · in active development)\n"));
+      pre.appendChild(document.createTextNode(
+        currentLang === "es"
+          ? "Tu base de conocimiento, criterio y aprendizaje para cualquier IA —\ncreciendo bajo control humano en cualquier flujo de trabajo.\n\n"
+          : "Your knowledge, rules, and learning system for any AI —\ngrowing under human control across any workflow.\n\n"
+      ));
+      pre.appendChild(span("tk-key", "pillars   "));
+      pre.appendChild(document.createTextNode("BYO-AI · BYO-Repo · Routing · Evidence Gates\n"));
+      pre.appendChild(span("tk-key", "learning  "));
+      pre.appendChild(document.createTextNode("Shadow inbox -> human-approved skills & patches\n"));
+      pre.appendChild(span("tk-key", "models    "));
+      pre.appendChild(document.createTextNode("Local 27B+ LLMs to cloud frontier\n"));
+      pre.appendChild(span("tk-key", "section   "));
+      pre.appendChild(link("#core", "Jump to #core ->", false));
+      return pre;
+    }
+
+    function renderProjects() {
+      const pre = document.createElement("pre");
+      pre.className = "term-pre";
+      PROJECTS_LIST.forEach((p, idx) => {
+        if (idx > 0) pre.appendChild(document.createTextNode("\n"));
+        pre.appendChild(span("tk-sec", p[0] + " "));
+        pre.appendChild(link(p[3], p[1], true));
+        pre.appendChild(span("tk-cmt", " — " + p[2]));
+      });
+      return pre;
+    }
+
+    function renderCv() {
+      const pre = document.createElement("pre");
+      pre.className = "term-pre";
+      pre.appendChild(span("tk-key", "online  "));
+      pre.appendChild(link("cv.html" + (currentLang === "es" ? "?lang=es" : ""), "raveneibu.github.io/cv.html", false));
+      pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(span("tk-key", "pdf-en  "));
+      pre.appendChild(link("assets/Agustin-Arce-Martinez-CV-EN.pdf", "Agustin-Arce-Martinez-CV-EN.pdf", true));
+      pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(span("tk-key", "pdf-es  "));
+      pre.appendChild(link("assets/Agustin-Arce-Martinez-CV-ES.pdf", "Agustin-Arce-Martinez-CV-ES.pdf", true));
+      return pre;
+    }
+
+    function renderContact() {
+      const pre = document.createElement("pre");
+      pre.className = "term-pre";
+      pre.appendChild(span("tk-key", "email   "));
+      pre.appendChild(link("mailto:arcemartinez.agustin@gmail.com", "arcemartinez.agustin@gmail.com", false));
+      pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(span("tk-key", "github  "));
+      pre.appendChild(link("https://github.com/RavenEibu", "github.com/RavenEibu", true));
+      pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(span("tk-key", "raw     "));
+      pre.appendChild(link("profile.toml", "raveneibu.github.io/profile.toml", true));
+      return pre;
+    }
+
+    function renderHelp() {
+      const pre = document.createElement("pre");
+      pre.className = "term-pre";
+      const rows = currentLang === "es" ? [
+        ["cat profile.toml", "ver el TOML real del perfil"],
+        ["ls", "listar archivos virtuales"],
+        ["auctor", "resumen del framework Auctor"],
+        ["stack", "stack técnico en formato TOML"],
+        ["projects", "índice de repositorios públicos"],
+        ["cv", "CV online y descargas PDF (EN / ES)"],
+        ["contact", "email, GitHub y raw profile.toml"],
+        ["theme / lang", "cambiar tema visual o idioma (EN/ES)"],
+        ["clear", "limpiar la terminal (o Ctrl+L)"]
+      ] : [
+        ["cat profile.toml", "print valid profile.toml"],
+        ["ls", "list virtual files"],
+        ["auctor", "Auctor framework overview"],
+        ["stack", "production & personal stack (TOML)"],
+        ["projects", "public repositories index"],
+        ["cv", "online CV & PDF downloads (EN / ES)"],
+        ["contact", "email, GitHub & raw profile.toml"],
+        ["theme / lang", "cycle theme or toggle EN / ES"],
+        ["clear", "clear terminal (or Ctrl+L)"]
+      ];
+      rows.forEach((r, idx) => {
+        if (idx > 0) pre.appendChild(document.createTextNode("\n"));
+        pre.appendChild(span("tk-key", r[0].padEnd(18, " ")));
+        pre.appendChild(span("tk-cmt", r[1]));
+      });
+      return pre;
+    }
+
+    function renderLs(longFmt) {
+      if (!longFmt) {
+        return textPre(VIRTUAL_FILES.join("   "));
+      }
+      return textPre(
+        "-rw-r--r--  1 raveneibu  581B  profile.toml\n" +
+        "-rw-r--r--  1 raveneibu  412B  auctor.md\n" +
+        "-rw-r--r--  1 raveneibu  348B  stack.toml\n" +
+        "-rw-r--r--  1 raveneibu  620B  projects.txt\n" +
+        "-rw-r--r--  1 raveneibu  142B  contact.txt\n" +
+        "-rw-r--r--  1 raveneibu  225K  cv-en.pdf\n" +
+        "-rw-r--r--  1 raveneibu  232K  cv-es.pdf"
+      );
+    }
+
+    function runCommand(rawInput) {
+      const trimmed = rawInput.trim();
+      if (!trimmed) return;
+      if (history[history.length - 1] !== trimmed) history.push(trimmed);
+      histIdx = history.length;
+
+      const parts = trimmed.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = (parts[1] || "").toLowerCase();
+
+      if (cmd === "clear" || cmd === "cls") {
+        termOut.textContent = "";
+        return;
+      }
+      if (cmd === "help" || cmd === "?") {
+        appendEntry(trimmed, renderHelp());
+        return;
+      }
+      if (cmd === "ls" || cmd === "dir") {
+        appendEntry(trimmed, renderLs(parts.includes("-l") || parts.includes("-la") || parts.includes("-al")));
+        return;
+      }
+      if (cmd === "ll") {
+        appendEntry(trimmed, renderLs(true));
+        return;
+      }
+      if (cmd === "cat") {
+        if (!arg || arg === "profile.toml" || arg === "./profile.toml") {
+          appendEntry(trimmed, renderTomlPre(PROFILE_TOML_LINES));
+        } else if (arg === "auctor.md") {
+          appendEntry(trimmed, renderAuctor());
+        } else if (arg === "stack.toml") {
+          appendEntry(trimmed, renderTomlPre(STACK_TOML_LINES));
+        } else if (arg === "projects.txt") {
+          appendEntry(trimmed, renderProjects());
+        } else if (arg === "contact.txt") {
+          appendEntry(trimmed, renderContact());
+        } else if (arg === "cv-en.pdf" || arg === "cv-es.pdf") {
+          appendEntry(trimmed, renderCv());
+        } else {
+          appendEntry(trimmed, textPre("cat: " + parts[1] + ": No such file (try 'ls')", "tk-err"));
+        }
+        return;
+      }
+      if (cmd === "profile") {
+        appendEntry(trimmed, renderTomlPre(PROFILE_TOML_LINES));
+        return;
+      }
+      if (cmd === "auctor") {
+        appendEntry(trimmed, renderAuctor());
+        return;
+      }
+      if (cmd === "stack") {
+        appendEntry(trimmed, renderTomlPre(STACK_TOML_LINES));
+        return;
+      }
+      if (cmd === "projects") {
+        appendEntry(trimmed, renderProjects());
+        return;
+      }
+      if (cmd === "cv") {
+        appendEntry(trimmed, renderCv());
+        return;
+      }
+      if (cmd === "contact") {
+        appendEntry(trimmed, renderContact());
+        return;
+      }
+      if (cmd === "whoami") {
+        appendEntry(trimmed, textPre("Agustín Arce Martínez (@RavenEibu) — Developer Team Leader · San Luis, AR"));
+        return;
+      }
+      if (cmd === "pwd") {
+        appendEntry(trimmed, textPre("/home/raveneibu"));
+        return;
+      }
+      if (cmd === "uname") {
+        appendEntry(trimmed, textPre("Linux raveneibu 7+yrs-netcool-ops x86_64 GNU/Linux"));
+        return;
+      }
+      if (cmd === "echo") {
+        appendEntry(trimmed, textPre(parts.slice(1).join(" ")));
+        return;
+      }
+      if (cmd === "theme") {
+        const next = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+        explicitTheme = next;
+        store.set("re_theme", next);
+        applyTheme(next);
+        appendEntry(trimmed, textPre("theme -> " + next, "tk-val"));
+        return;
+      }
+      if (cmd === "lang") {
+        const next = currentLang === "en" ? "es" : "en";
+        store.set("re_lang", next);
+        applyLang(next);
+        appendEntry(trimmed, textPre("lang -> " + next.toUpperCase(), "tk-val"));
+        return;
+      }
+      appendEntry(trimmed, textPre("sh: " + parts[0] + ": command not found (try 'help')", "tk-err"));
+    }
+
+    termForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = termInput.value;
+      termInput.value = "";
+      runCommand(val);
+    });
+
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (histIdx > 0) histIdx -= 1;
+        termInput.value = history[histIdx] || "";
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (histIdx < history.length - 1) {
+          histIdx += 1;
+          termInput.value = history[histIdx] || "";
+        } else {
+          histIdx = history.length;
+          termInput.value = "";
+        }
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        const cur = termInput.value;
+        const m = cur.match(/^cat\s+(\S*)$/i);
+        if (m) {
+          const hit = VIRTUAL_FILES.find((f) => f.startsWith(m[1].toLowerCase()));
+          if (hit) termInput.value = "cat " + hit;
+        } else {
+          const hit = BASE_CMDS.find((c) => c.startsWith(cur.trim().toLowerCase()));
+          if (hit) termInput.value = hit === "cat" ? "cat " : hit;
+        }
+      } else if (e.key.toLowerCase() === "l" && e.ctrlKey) {
+        e.preventDefault();
+        termOut.textContent = "";
+      }
+    });
+
+    termBody.addEventListener("click", (e) => {
+      if (e.target.closest("a") || window.getSelection().toString()) return;
+      termInput.focus();
+    });
+
+    document.querySelectorAll("[data-term-cmd]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        runCommand(btn.dataset.termCmd || "");
+        termInput.focus();
+      });
+    });
+  }
+
   applyLang(currentLang);
 })();
