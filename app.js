@@ -287,7 +287,7 @@
 
   Object.assign(I18N.en, {
     docTitle: "Agustín Arce Martínez — Developer Team Leader · Netcool, Linux & Rust",
-    docDesc: "Agustín Arce Martínez (@RavenEibu). Developer Team Leader: IBM Netcool monitoring, RHEL/Solaris/Linux infrastructure, a BYO-AI provider-neutral context framework, and open-source Linux tools.",
+    docDesc: "Agustín Arce Martínez (@RavenEibu). Developer Team Leader: IBM Netcool monitoring, RHEL/Solaris/Linux infrastructure, Auctor (BYO-AI context framework), and open-source Linux tools.",
     navProfile: "01.experience",
     navBench: "02.flagship",
     navLab: "03.lab",
@@ -296,7 +296,7 @@
     navSupport: "06.support",
     location: "SAN LUIS, AR · DEVELOPER TEAM LEADER · 7+ YRS",
     heroSignature: "Netcool team lead. Linux, Rust, and agent tooling.",
-    heroLead: "At Avanzit Tecnología S.A. since 2019, leading the Netcool development team since July 2020: probes, ObjectServer, Impact, Oracle, Solaris, and RHEL in 24×7 telecom operations. Outside work I build a BYO-AI context framework, Ansible-managed Linux/ZFS NAS infrastructure over ZeroTier, and local-first tools for Linux, Android, and MIDI hardware.",
+    heroLead: "At Avanzit Tecnología S.A. since 2019, leading the Netcool development team since July 2020: probes, ObjectServer, Impact, Oracle, Solaris, and RHEL in 24×7 telecom operations. Outside work I build Auctor (a BYO-AI context framework), Ansible-managed Linux/ZFS NAS infrastructure over ZeroTier, and local-first tools for Linux, Android, and MIDI hardware.",
     ctaCore: "Flagship architecture",
     ctaCv: "View CV",
     profileKicker: "01 / EXPERIENCE",
@@ -388,7 +388,7 @@
 
   Object.assign(I18N.es, {
     docTitle: "Agustín Arce Martínez — Developer Team Leader · Netcool, Linux y Rust",
-    docDesc: "Agustín Arce Martínez (@RavenEibu). Jefe de equipo de desarrollo: monitoreo IBM Netcool, infraestructura RHEL/Solaris/Linux, un framework de contexto BYO-AI neutral entre proveedores y herramientas open-source para Linux.",
+    docDesc: "Agustín Arce Martínez (@RavenEibu). Jefe de equipo de desarrollo: monitoreo IBM Netcool, infraestructura RHEL/Solaris/Linux, Auctor (framework de contexto BYO-AI) y herramientas open-source para Linux.",
     navProfile: "01.experiencia",
     navBench: "02.destacado",
     navLab: "03.lab",
@@ -397,7 +397,7 @@
     navSupport: "06.apoyar",
     location: "SAN LUIS, AR · DEVELOPER TEAM LEADER · 7+ AÑOS",
     heroSignature: "Líder de equipo Netcool. Linux, Rust y herramientas para agentes.",
-    heroLead: "En Avanzit Tecnología S.A. desde 2019, al frente del equipo de desarrollo Netcool desde julio de 2020: probes, ObjectServer, Impact, Oracle, Solaris y RHEL en operación telecom 24×7. Fuera del trabajo construyo un framework de contexto BYO-AI, infraestructura Linux y NAS ZFS sobre ZeroTier con Ansible, y herramientas locales para Linux, Android y hardware MIDI.",
+    heroLead: "En Avanzit Tecnología S.A. desde 2019, al frente del equipo de desarrollo Netcool desde julio de 2020: probes, ObjectServer, Impact, Oracle, Solaris y RHEL en operación telecom 24×7. Fuera del trabajo construyo Auctor (framework de contexto BYO-AI), infraestructura Linux y NAS ZFS sobre ZeroTier con Ansible, y herramientas locales para Linux, Android y hardware MIDI.",
     ctaCore: "Arquitectura destacada",
     ctaCv: "Ver CV",
     profileKicker: "01 / EXPERIENCIA",
