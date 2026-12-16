@@ -1,369 +1,314 @@
 (() => {
-  // Set your handles here once created to activate donation cards automatically:
-  const FUNDING_CONFIG = {
-    kofi: "",      // e.g. "raveneibu" -> https://ko-fi.com/raveneibu
-    cafecito: ""   // e.g. "raveneibu" -> https://cafecito.app/raveneibu
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
   };
 
   const I18N = {
     en: {
-      skip: "Skip to projects",
-      navFeatured: "Featured",
-      navProjects: "All Projects",
-      navStack: "Craft",
+      skipMain: "Skip to main content",
+      navLabel: "Primary navigation",
+      navBench: "On the Bench",
+      navPaths: "Signal Paths",
+      navIndex: "Module Index",
       navSupport: "Support",
-      location: "San Luis, Argentina · Open Source",
-      heroTitle: "Free tools bridging Linux, Android & hardware.",
-      heroSub: "I\u2019m <strong>Agustín Arce Martínez</strong> (<span class=\"mono\">RavenEibu</span>). I build scratch-your-own-itch software: low-latency virtual input drivers, Web MIDI pedal editors, PipeWire audio integrations, and pure-black OLED themes \u2014 all 100% open source.",
-      ctaExplore: "Explore projects",
-      ctaChoco: "Try Choco Editor \u2197",
-      metricRepos: "Public projects",
-      metricFocus: "Core focus",
-      metricLicense: "License ethos",
-      canvasHint: "Click seed to mutate",
-      featuredKicker: "01 / FLAGSHIPS",
-      featuredTitle: "Featured Projects",
-      featuredDesc: "The main tools I actively build and maintain \u2014 engineered for low latency, safety, and native system integration.",
-      badgeHardware: "Android + Linux",
-      badgeLiveApp: "Live Web App",
-      badgeAudio: "Linux Audio",
-      tabpadDesc: "Turns any Android tablet into a plug-and-play native Linux multitouch touchpad recognized by <code>libinput</code> and GNOME. Supports ultra-low-latency Wi-Fi UDP with LAN auto-discovery, USB via ADB, and Bluetooth RFCOMM fallback, plus edge volume/mute gestures, palm rejection, imperceptible OLED pixel-shift, and live OpenRGB perimeter sync.",
-      chocoDesc: "Unofficial zero-install browser editor for the <strong>M-VAVE Chocolate</strong> MIDI footswitch. Runs 100% locally via Web MIDI &amp; SysEx with built-in effect pickers (Helix, Quad Cortex, HeadRush), double-read verification, automatic backups, and safe diff-only writes.",
-      inzoneDesc: "Userspace PipeWire/WirePlumber integration for the Sony INZONE Buds PC-mode USB dongle. Exposes simultaneous Game, Chat, and Mic endpoints with friendly GNOME names, linked hardware volume keys preserving Game/Chat balance, a native GTK4 mixer, tray icon, and CI-built Arch &amp; Debian packages.",
-      viewCode: "View on GitHub \u2197",
-      launchApp: "Open Web App \u2197",
-      sourceCode: "Source \u2197",
-      catalogKicker: "02 / CATALOG",
-      catalogTitle: "All Public Projects",
-      filterAll: "All (8)",
-      filterLinux: "Linux & Hardware",
-      filterAudio: "Audio & MIDI",
-      filterVisuals: "Visuals & Themes",
-      stackKicker: "03 / CRAFT",
-      stackTitle: "How I Build",
-      stackDesc: "Small, dependable tools that talk directly to the OS and hardware \u2014 avoiding heavy abstractions when native interfaces do it better.",
-      craft1Title: "Linux & Hardware Internals",
-      craft1Desc: "Userspace input and hardware bridges using <code>uinput</code>, <code>udev</code>, <code>systemd</code> user services, <code>hwmon</code>, <code>asus-nb-wmi</code>, BlueZ <code>sd-bus</code>, and Mutter DBus.",
-      craft2Title: "Low-Latency Protocols & Audio",
-      craft2Desc: "Real-time UDP/TCP transports, Web MIDI with SysEx verification, PipeWire &amp; WirePlumber audio routing, and OpenRGB SDK synchronization.",
-      craft3Title: "Native Interfaces & OLED Design",
-      craft3Desc: "Android Kotlin (Material 3), GNOME GTK4/libadwaita apps, pure-black OLED themes, and deterministic procedural visuals in Python.",
-      supportKicker: "04 / OPEN SOURCE",
+      location: "San Luis, Argentina · Open-Source Bench",
+      heroTitle: "Hardware, talking to Linux.",
+      heroSubParts: [
+        "I’m ", { tag: "strong", text: "Agustín Arce Martínez" }, " (",
+        { tag: "span", cls: "mono", text: "@RavenEibu" },
+        "). I build free, unprivileged tools that talk straight to native OS and hardware interfaces: virtual multitouch trackpads, Web MIDI pedal editors, PipeWire audio mixers, and pure-black OLED themes."
+      ],
+      ctaBench: "See the bench",
+      canvasHint: "Move pointer or reseed",
+      benchKicker: "01 / ON THE BENCH",
+      benchTitle: "Flagship Modules",
+      benchDesc: "Three interactive hardware bridges — try each live panel directly in the browser.",
+      tabpadProblem: "Your tablet sits idle on the desk; your desktop has no multitouch trackpad.",
+      tabpadDescParts: [
+        "Turns any Android tablet into a plug-and-play native Linux touchpad recognized directly by ",
+        { tag: "code", text: "libinput" },
+        " and GNOME. Streams 10-finger MT-B over Wi-Fi UDP (~2 ms RTT on LAN), USB (<1 ms), or Bluetooth RFCOMM fallback, with edge volume/mute, palm rejection, imperceptible OLED pixel-shift, and OpenRGB perimeter sync."
+      ],
+      chocoProblem: "Reprogramming a MIDI footswitch shouldn’t require a closed mobile app.",
+      chocoDescParts: [
+        "Unofficial zero-install browser editor for the ",
+        { tag: "strong", text: "M-VAVE Chocolate" },
+        " MIDI pedal. Runs 100% locally via Web MIDI & SysEx with effect pickers for Helix, Quad Cortex, and HeadRush, double-read verification, automatic pre-write backups, and safe diff-only writes."
+      ],
+      inzoneProblem: "Dual Game/Chat USB endpoints work on Windows, but Linux sees raw pro-audio channels.",
+      inzoneDescParts: [
+        "Unofficial userspace PipeWire/WirePlumber integration for the Sony INZONE Buds PC-mode USB dongle (",
+        { tag: "code", text: "054c:0ec2" },
+        "). Exposes simultaneous Game, Chat, and Mic endpoints with friendly GNOME names, linked hardware volume keys preserving Game/Chat balance, a native GTK4 mixer, tray icon, and CI-built Arch & Debian packages."
+      ],
+      specTransport: "LINK",
+      specInput: "INPUT",
+      specDisplay: "DISPLAY",
+      specLicense: "LICENSE",
+      specSafety: "SAFETY",
+      specPresets: "PRESETS",
+      specPkg: "PACKAGES",
+      viewGithub: "View on GitHub ↗",
+      launchChoco: "Open Web App ↗",
+      sourceCode: "Source ↗",
+      copyClone: "Copy clone",
+      copied: "Copied",
+      padNote: "Browser multitouch demo",
+      padIdle: "0 contacts — touch or drag inside",
+      pedalHint: "Click switches A–D to preview MIDI bindings",
+      mixerHint: "Drag faders to simulate PipeWire Game/Chat balance",
+      pathsKicker: "02 / ARCHITECTURE",
+      pathsTitle: "Signal Paths",
+      pathsDesc: "Every project talks straight to native OS and hardware layers — minimal hops, unprivileged by default, verified before writing.",
+      indexKicker: "03 / MODULE INDEX",
+      indexTitle: "All Open-Source Projects",
+      filterLegend: "Filter projects by category",
+      categories: {
+        all: "All",
+        sys: "SYS · Linux & Hardware",
+        sig: "SIG · Audio & MIDI",
+        pix: "PIX · Visuals & Themes"
+      },
+      showingCount: (n) => `Showing ${n} of 8 public modules`,
+      supportKicker: "04 / OPEN SOURCE & SUPPORT",
       supportTitle: "Free forever, built for the community.",
-      supportDesc: "Every tool on this page is open source on GitHub with no paywalls or telemetry. If TabPad, Choco Editor, or any other project saved you time or upgraded your setup, starring a repo or supporting development helps keep updates coming.",
-      footerNote: "Hosted on GitHub Pages · Zero trackers",
-      supportGithubTitle: "Follow & Star on GitHub",
-      supportGithubSub: "Explore all repositories, releases, and source code",
-      supportChocoTitle: "Launch Choco Editor",
-      supportChocoSub: "Web MIDI editor live right here on GitHub Pages",
-      supportKofiTitle: "Support on Ko-fi (International)",
-      supportKofiSub: "Buy me a coffee in USD via PayPal or card",
-      supportCafeTitle: "Invitame un Cafecito (Argentina)",
-      supportCafeSub: "Apoyo local en pesos vía Mercado Pago"
+      supportDesc: "Every project on this bench is open source on GitHub with no paywalls or telemetry. If TabPad, Choco Editor, or any other tool saved you time or upgraded your setup, starring a repo or buying a coffee helps keep updates coming.",
+      kofiTitle: "Support on Ko-fi (International)",
+      kofiSub: "USD via PayPal or card · 0% platform fee",
+      cafeTitle: "Invitame un Cafecito (Argentina)",
+      cafeSub: "Local support in ARS via Mercado Pago",
+      ghSupportTitle: "Follow & Star on GitHub",
+      ghSupportSub: "Source code, releases, and issue trackers",
+      footerNote: "Hosted on GitHub Pages · Zero trackers · Zero external fonts",
+      projects: {
+        "tabpad": "Turn an Android tablet into a native Linux multitouch trackpad over Wi-Fi UDP (~2 ms RTT), USB (<1 ms), or Bluetooth RFCOMM, with OLED burn-in protection and OpenRGB sync.",
+        "gnome-scale-duel": "GTK4/libadwaita app for comparing GNOME Wayland display scales in blind single-elimination trials via real live Mutter DisplayConfig switching.",
+        "asus-microphone-mute-light-driver": "Event-driven unprivileged Linux systemd user service synchronizing ASUS laptop mic-mute keyboard LEDs with PipeWire, PulseAudio, or ALSA capture state.",
+        "asus-fan-control-driver": "Unprivileged Linux user-space max-fan PWM toggle installer for supported ASUS notebooks using safe udev rules and hwmon controls.",
+        "choco-editor": "Unofficial zero-install browser editor for the M-VAVE Chocolate MIDI footswitch with Helix/Quad Cortex/HeadRush pickers and verified SysEx writes.",
+        "sony-inzone-buds-linux": "PipeWire/WirePlumber integration and native GTK4 Game/Chat mixer for the Sony INZONE Buds PC-mode USB dongle, with Arch & Debian CI packages.",
+        "eva-noctis": "28 vivid Evangelion-inspired Noctis color themes for VS Code and terminals — 12 dark, 9 light, 2 high contrast, and 5 pure-black OLED variants.",
+        "pixels-wallpaper-generator": "Deterministic seeded pixel-art wallpaper generator outputting up to 8K (4320p) with customizable colors, rainbow gradients, dot density, and shading."
+      }
     },
     es: {
-      skip: "Ir a los proyectos",
-      navFeatured: "Destacados",
-      navProjects: "Proyectos",
-      navStack: "Enfoque",
+      skipMain: "Ir al contenido principal",
+      navLabel: "Navegación principal",
+      navBench: "En el Banco",
+      navPaths: "Flujo de Señal",
+      navIndex: "Índice de Módulos",
       navSupport: "Apoyar",
-      location: "San Luis, Argentina · Open Source",
-      heroTitle: "Herramientas libres entre Linux, Android y hardware.",
-      heroSub: "Soy <strong>Agustín Arce Martínez</strong> (<span class=\"mono\">RavenEibu</span>). Creo herramientas para resolver problemas reales: drivers virtuales de baja latencia, editores Web MIDI, integraciones PipeWire y temas OLED en negro puro \u2014 todo 100% open source.",
-      ctaExplore: "Ver proyectos",
-      ctaChoco: "Abrir Choco Editor \u2197",
-      metricRepos: "Proyectos públicos",
-      metricFocus: "Foco principal",
-      metricLicense: "Licencia",
-      canvasHint: "Tocá seed para mutar",
-      featuredKicker: "01 / PRINCIPALES",
-      featuredTitle: "Proyectos Destacados",
-      featuredDesc: "Las herramientas principales que diseño y mantengo \u2014 pensadas para baja latencia, seguridad e integración nativa con el sistema.",
-      badgeHardware: "Android + Linux",
-      badgeLiveApp: "App Web Activa",
-      badgeAudio: "Audio Linux",
-      tabpadDesc: "Convierte cualquier tablet Android en un trackpad multitouch nativo de Linux reconocido por <code>libinput</code> y GNOME. Incluye Wi-Fi UDP de baja latencia con autodescubrimiento en LAN, USB por ADB y respaldo Bluetooth RFCOMM, además de volumen/mute en el borde, rechazo de palma, pixel-shift OLED imperceptible y sync en vivo con OpenRGB.",
-      chocoDesc: "Editor web no oficial y sin instalación para el pedal MIDI <strong>M-VAVE Chocolate</strong>. Corre 100% local en el navegador con Web MIDI y SysEx, selectores de efectos (Helix, Quad Cortex, HeadRush), doble lectura de verificación, backups automáticos y escritura segura.",
-      inzoneDesc: "Integración PipeWire/WirePlumber para el dongle USB de los Sony INZONE Buds en modo PC. Expone salidas Game, Chat y Mic simultáneas con nombres claros en GNOME, teclas de volumen vinculadas conservando el balance, mezclador nativo GTK4, ícono en bandeja y paquetes Arch y Debian por CI.",
-      viewCode: "Ver en GitHub \u2197",
-      launchApp: "Abrir App Web \u2197",
-      sourceCode: "Código \u2197",
-      catalogKicker: "02 / CATÁLOGO",
-      catalogTitle: "Todos los Proyectos Públicos",
-      filterAll: "Todos (8)",
-      filterLinux: "Linux y Hardware",
-      filterAudio: "Audio y MIDI",
-      filterVisuals: "Visuales y Temas",
-      stackKicker: "03 / ENFOQUE",
-      stackTitle: "Cómo Trabajo",
-      stackDesc: "Herramientas chicas y confiables que hablan directo con el sistema operativo y el hardware, evitando capas pesadas cuando las interfaces nativas rinden mejor.",
-      craft1Title: "Internals de Linux y Hardware",
-      craft1Desc: "Puentes de entrada y hardware en userspace con <code>uinput</code>, <code>udev</code>, servicios <code>systemd</code> de usuario, <code>hwmon</code>, <code>asus-nb-wmi</code>, BlueZ <code>sd-bus</code> y Mutter DBus.",
-      craft2Title: "Protocolos de Baja Latencia y Audio",
-      craft2Desc: "Transportes UDP/TCP en tiempo real, Web MIDI con verificación SysEx, ruteo de audio en PipeWire/WirePlumber y sincronización por OpenRGB SDK.",
-      craft3Title: "Interfaces Nativas y Diseño OLED",
-      craft3Desc: "Apps Android en Kotlin (Material 3), escritorio GNOME en GTK4/libadwaita, temas en negro puro OLED y gráficos procedurales determinísticos en Python.",
-      supportKicker: "04 / OPEN SOURCE",
+      location: "San Luis, Argentina · Banco Open-Source",
+      heroTitle: "El hardware, hablando con Linux.",
+      heroSubParts: [
+        "Soy ", { tag: "strong", text: "Agustín Arce Martínez" }, " (",
+        { tag: "span", cls: "mono", text: "@RavenEibu" },
+        "). Construyo herramientas libres y sin privilegios que hablan directo con el sistema y el hardware: trackpads multitouch virtuales, editores Web MIDI, mezcladores PipeWire y temas OLED en negro puro."
+      ],
+      ctaBench: "Ver el banco",
+      canvasHint: "Mové el cursor o cambiá el seed",
+      benchKicker: "01 / EN EL BANCO",
+      benchTitle: "Módulos Principales",
+      benchDesc: "Tres puentes interactivos de hardware — probá cada panel en vivo desde el navegador.",
+      tabpadProblem: "Tu tablet queda quieta en el escritorio; tu PC no tiene trackpad multitouch.",
+      tabpadDescParts: [
+        "Convierte cualquier tablet Android en un trackpad nativo de Linux plug-and-play reconocido por ",
+        { tag: "code", text: "libinput" },
+        " y GNOME. Transmite 10 dedos MT-B por Wi-Fi UDP (~2 ms RTT en LAN), USB (<1 ms) o respaldo Bluetooth RFCOMM, con volumen/mute en el borde, rechazo de palma, pixel-shift OLED imperceptible y sync con OpenRGB."
+      ],
+      chocoProblem: "Reprogramar un pedal MIDI no debería depender de una app cerrada de celular.",
+      chocoDescParts: [
+        "Editor web no oficial y sin instalación para el pedal MIDI ",
+        { tag: "strong", text: "M-VAVE Chocolate" },
+        ". Corre 100% local con Web MIDI y SysEx, selectores de efectos (Helix, Quad Cortex, HeadRush), verificación por doble lectura, backup automático previo y escritura segura solo de cambios."
+      ],
+      inzoneProblem: "Los canales duales Game/Chat USB andan en Windows, pero Linux ve canales pro-audio crudos.",
+      inzoneDescParts: [
+        "Integración no oficial en userspace PipeWire/WirePlumber para el dongle USB modo PC de Sony INZONE Buds (",
+        { tag: "code", text: "054c:0ec2" },
+        "). Expone salidas Game, Chat y Mic simultáneas con nombres claros en GNOME, teclas de volumen vinculadas conservando el balance, mezclador nativo GTK4, ícono en bandeja y paquetes Arch y Debian."
+      ],
+      specTransport: "ENLACE",
+      specInput: "ENTRADA",
+      specDisplay: "PANTALLA",
+      specLicense: "LICENCIA",
+      specSafety: "SEGURIDAD",
+      specPresets: "PRESETS",
+      specPkg: "PAQUETES",
+      viewGithub: "Ver en GitHub ↗",
+      launchChoco: "Abrir App Web ↗",
+      sourceCode: "Código ↗",
+      copyClone: "Copiar clone",
+      copied: "Copiado",
+      padNote: "Demo multitouch en navegador",
+      padIdle: "0 contactos — tocá o arrastrá adentro",
+      pedalHint: "Tocá los switches A–D para previsualizar mensajes MIDI",
+      mixerHint: "Mové los faders para simular el balance Game/Chat de PipeWire",
+      pathsKicker: "02 / ARQUITECTURA",
+      pathsTitle: "Flujo de Señal",
+      pathsDesc: "Cada proyecto habla directo con las capas nativas del SO y el hardware — pocos saltos, sin root por defecto y verificado antes de escribir.",
+      indexKicker: "03 / ÍNDICE DE MÓDULOS",
+      indexTitle: "Todos los Proyectos Open-Source",
+      filterLegend: "Filtrar proyectos por categoría",
+      categories: {
+        all: "Todos",
+        sys: "SYS · Linux y Hardware",
+        sig: "SIG · Audio y MIDI",
+        pix: "PIX · Visuales y Temas"
+      },
+      showingCount: (n) => `Mostrando ${n} de 8 módulos públicos`,
+      supportKicker: "04 / OPEN SOURCE Y APOYO",
       supportTitle: "Gratis para siempre, hecho para la comunidad.",
-      supportDesc: "Cada herramienta de esta página es open source en GitHub, sin paywalls ni rastreadores. Si TabPad, Choco Editor o algún otro proyecto te ahorró tiempo o mejoró tu setup, dejar una estrella o apoyar el desarrollo ayuda a seguir sacando mejoras.",
-      footerNote: "Alojado en GitHub Pages · Cero trackers",
-      supportGithubTitle: "Seguir y dejar estrella en GitHub",
-      supportGithubSub: "Explorá todos los repositorios, releases y código fuente",
-      supportChocoTitle: "Abrir Choco Editor",
-      supportChocoSub: "Editor Web MIDI funcionando directo en GitHub Pages",
-      supportKofiTitle: "Apoyar en Ko-fi (Internacional)",
-      supportKofiSub: "Invitame un café en USD por PayPal o tarjeta",
-      supportCafeTitle: "Invitame un Cafecito (Argentina)",
-      supportCafeSub: "Apoyo local en pesos vía Mercado Pago"
+      supportDesc: "Cada proyecto de este banco es open source en GitHub, sin paywalls ni rastreadores. Si TabPad, Choco Editor o alguna otra herramienta te ahorró tiempo o mejoró tu setup, dejar una estrella o invitar un café ayuda a seguir sumando mejoras.",
+      kofiTitle: "Apoyar en Ko-fi (Internacional)",
+      kofiSub: "USD por PayPal o tarjeta · 0% comisión de plataforma",
+      cafeTitle: "Invitame un Cafecito (Argentina)",
+      cafeSub: "Apoyo local en pesos vía Mercado Pago",
+      ghSupportTitle: "Seguir y dejar estrella en GitHub",
+      ghSupportSub: "Código fuente, releases y reportes de bugs",
+      footerNote: "Alojado en GitHub Pages · Cero trackers · Cero fuentes externas",
+      projects: {
+        "tabpad": "Convierte una tablet Android en un trackpad multitouch nativo de Linux por Wi-Fi UDP (~2 ms RTT), USB (<1 ms) o Bluetooth RFCOMM, con protección OLED y sync OpenRGB.",
+        "gnome-scale-duel": "App GTK4/libadwaita para comparar escalados de pantalla en GNOME Wayland con duelos a ciegas por eliminación directa vía Mutter DisplayConfig real.",
+        "asus-microphone-mute-light-driver": "Servicio Linux systemd de usuario sin privilegios que sincroniza el LED de silencio de micrófono en notebooks ASUS con PipeWire, PulseAudio o ALSA.",
+        "asus-fan-control-driver": "Instalador Linux en userspace para alternar ventiladores al máximo en notebooks ASUS compatibles usando reglas udev seguras y controles hwmon PWM.",
+        "choco-editor": "Editor web no oficial sin instalación para el pedal MIDI M-VAVE Chocolate con selectores Helix/Quad Cortex/HeadRush y escritura SysEx verificada.",
+        "sony-inzone-buds-linux": "Integración PipeWire/WirePlumber y mezclador nativo GTK4 Game/Chat para el dongle USB modo PC de Sony INZONE Buds, con paquetes Arch y Debian.",
+        "eva-noctis": "28 temas de color Noctis inspirados en Evangelion para VS Code y terminales: 12 oscuros, 9 claros, 2 alto contraste y 5 OLED en negro puro.",
+        "pixels-wallpaper-generator": "Generador determinístico de fondos pixel-art hasta 8K (4320p) con semilla reproducible, gradientes arcoíris y control total de densidad y sombreado."
+      }
     }
   };
 
-  const PROJECTS = [
-    {
-      name: "TabPad",
-      repo: "tabpad",
-      category: "linux",
-      lang: "Kotlin · C",
-      langColor: "#A97BFF",
-      iconThumb: "assets/tabpad-icon.png",
-      tags: ["uinput", "Wi-Fi UDP ~2ms", "USB", "Bluetooth", "OpenRGB"],
-      desc: {
-        en: "Native Linux multitouch trackpad powered by any Android tablet, with OLED anti-burn-in, edge volume/mute, palm rejection, and OpenRGB sync.",
-        es: "Trackpad multitouch nativo para Linux usando una tablet Android, con protección OLED, volumen/mute en el borde, rechazo de palma y sync OpenRGB."
-      }
-    },
-    {
-      name: "Choco Editor",
-      repo: "choco-editor",
-      liveUrl: "https://raveneibu.github.io/choco-editor/",
-      category: "audio",
-      lang: "HTML · JS",
-      langColor: "#e34c26",
-      tags: ["Web MIDI", "SysEx", "M-VAVE Chocolate", "Zero Install"],
-      desc: {
-        en: "Browser-based Web MIDI editor for the M-VAVE Chocolate footswitch with presets, Helix/Quad Cortex/HeadRush pickers, and read-back verification.",
-        es: "Editor Web MIDI en el navegador para el pedal M-VAVE Chocolate con presets, selectores Helix/Quad Cortex/HeadRush y verificación por doble lectura."
-      }
-    },
-    {
-      name: "Sony INZONE Buds for Linux",
-      repo: "sony-inzone-buds-linux",
-      category: "audio",
-      lang: "Python · GTK4",
-      langColor: "#3572A5",
-      tags: ["PipeWire", "WirePlumber", "GTK4", "Arch & Debian"],
-      desc: {
-        en: "PipeWire integration and GTK4 Game/Chat balance mixer for Sony INZONE Buds PC-mode USB dongle, with tray icon and automated Linux packages.",
-        es: "Integración PipeWire y mezclador GTK4 Game/Chat para el dongle USB de Sony INZONE Buds en modo PC, con ícono de bandeja y paquetes Arch/Debian."
-      }
-    },
-    {
-      name: "EVA Noctis",
-      repo: "eva-noctis",
-      category: "visuals",
-      lang: "VS Code · Terminals",
-      langColor: "#39ff14",
-      thumb: "assets/eva-noctis-preview.png",
-      tags: ["28 Themes", "5 OLED", "High Contrast", "Evangelion"],
-      swatches: [
-        { label: "EVA-01", bg: "#0d0620", fg: "#ece4ff", acc: "#39ff14" },
-        { label: "EVA-02", bg: "#150409", fg: "#ffe9e4", acc: "#ffe100" },
-        { label: "MAGI", bg: "#0a0604", fg: "#ffc27a", acc: "#ffb000" },
-        { label: "Ramiel", bg: "#020a1f", fg: "#cfe0ff", acc: "#3ad9ff" },
-        { label: "OLED", bg: "#000000", fg: "#e4dcf5", acc: "#39ff14" }
-      ],
-      desc: {
-        en: "28 vivid Evangelion-inspired color themes built on Noctis — 12 dark, 9 light, 2 high contrast, and 5 pure-black OLED themes for editors and terminals.",
-        es: "28 temas de color inspirados en Evangelion sobre Noctis: 12 oscuros, 9 claros, 2 alto contraste y 5 OLED en negro puro para editores y terminales."
-      }
-    },
-    {
-      name: "gnome-scale-duel",
-      repo: "gnome-scale-duel",
-      category: "linux",
-      lang: "Python · GTK4",
-      langColor: "#3572A5",
-      tags: ["GNOME/Wayland", "Mutter DBus", "libadwaita", "EDID"],
-      desc: {
-        en: "Blind single-elimination bracket app to find your ideal GNOME/Wayland monitor scale using real live Mutter DisplayConfig transitions.",
-        es: "App GTK4/libadwaita de duelos a ciegas por eliminación directa para elegir el mejor escalado de pantalla en GNOME/Wayland vía Mutter DBus real."
-      }
-    },
-    {
-      name: "Pixels Wallpaper Generator",
-      repo: "pixels-wallpaper-generator",
-      category: "visuals",
-      lang: "Python · Pillow",
-      langColor: "#3572A5",
-      thumb: "assets/pixels-preview.png",
-      tags: ["8K (4320p)", "Deterministic Seed", "NumPy", "CLI"],
-      desc: {
-        en: "Seeded pseudo-random pixel art wallpaper generator outputting up to 8K resolution with customizable dot color, rainbow gradients, density, and shading.",
-        es: "Generador determinístico de fondos pixel art hasta 8K (4320p) con semilla reproducible, gradientes arcoíris y control total de densidad y sombreado."
-      }
-    },
-    {
-      name: "ASUS Mic-Mute LED Driver",
-      repo: "asus-microphone-mute-light-driver",
-      category: "linux",
-      lang: "Shell · systemd",
-      langColor: "#89e051",
-      tags: ["asus-nb-wmi", "udev", "PipeWire", "Unprivileged"],
-      desc: {
-        en: "Event-driven unprivileged Linux userspace service syncing the ASUS keyboard mic-mute LED with live PipeWire/PulseAudio or ALSA capture state.",
-        es: "Servicio Linux sin privilegios orientado a eventos que sincroniza el LED de silencio de micrófono en notebooks ASUS con PipeWire/PulseAudio o ALSA."
-      }
-    },
-    {
-      name: "ASUS Fan Control Driver",
-      repo: "asus-fan-control-driver",
-      category: "linux",
-      lang: "Shell · udev",
-      langColor: "#89e051",
-      tags: ["asus-nb-wmi", "hwmon PWM", "Safe udev"],
-      desc: {
-        en: "Self-contained Linux installer setting safe udev permissions and a user-space max-fan PWM toggler for ASUS laptops without full root access.",
-        es: "Instalador Linux autocontenido con reglas udev seguras y controlador PWM en userspace para alternar ventiladores al máximo en notebooks ASUS."
+  function setRichText(el, parts) {
+    if (!el) return;
+    const frag = document.createDocumentFragment();
+    for (const p of parts) {
+      if (typeof p === "string") {
+        frag.appendChild(document.createTextNode(p));
+      } else {
+        const node = document.createElement(p.tag);
+        if (p.cls) node.className = p.cls;
+        node.textContent = p.text;
+        frag.appendChild(node);
       }
     }
-  ];
+    el.replaceChildren(frag);
+  }
 
-  // State
+  // Theme & Language state
   const themes = ["oled", "dark", "light"];
   const browserLang = (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
-  let currentLang = localStorage.getItem("re_lang") || browserLang;
-  if (!I18N[currentLang]) currentLang = "en";
+  const savedLang = store.get("re_lang");
+  let currentLang = ["en", "es"].includes(savedLang) ? savedLang : browserLang;
 
-  let currentTheme = localStorage.getItem("re_theme") || "oled";
-  if (!themes.includes(currentTheme)) currentTheme = "oled";
+  const lightQuery = matchMedia("(prefers-color-scheme: light)");
+  const savedTheme = store.get("re_theme");
+  let explicitTheme = themes.includes(savedTheme) ? savedTheme : null;
+  let currentTheme = explicitTheme ?? (lightQuery.matches ? "light" : "oled");
 
-  let currentFilter = "all";
-  let currentSeed = 211;
-
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
   const langBtn = document.getElementById("langToggle");
   const themeBtn = document.getElementById("themeToggle");
-  const grid = document.getElementById("projectGrid");
-  const supportEl = document.getElementById("supportActions");
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  const filtersEl = document.getElementById("projectFilters");
+  const filterStatus = document.getElementById("filterStatus");
+  const rows = [...document.querySelectorAll("#moduleList .mod-row")];
 
   function applyTheme(t) {
     currentTheme = t;
-    root.setAttribute("data-theme", t);
-    localStorage.setItem("re_theme", t);
+    root.dataset.theme = t;
+    const next = themes[(themes.indexOf(t) + 1) % themes.length];
     themeBtn.textContent = t.toUpperCase();
-    const metaTheme = document.querySelector("meta[name=theme-color]");
-    if (metaTheme) {
-      metaTheme.setAttribute("content", t === "light" ? "#f6f7f9" : (t === "dark" ? "#0d1117" : "#000000"));
+    themeBtn.setAttribute(
+      "aria-label",
+      currentLang === "es"
+        ? `Tema actual: ${t.toUpperCase()}. Cambiar a ${next.toUpperCase()}`
+        : `Current theme: ${t.toUpperCase()}. Switch to ${next.toUpperCase()}`
+    );
+    const meta = document.querySelector("meta[name=theme-color]");
+    if (meta) meta.content = t === "light" ? "#F6F7F9" : (t === "dark" ? "#0D1117" : "#000000");
+  }
+
+  function updateFilters() {
+    if (!filtersEl) return;
+    const checked = filtersEl.querySelector("input:checked");
+    const selected = checked ? checked.value : "all";
+    const dict = I18N[currentLang];
+    const matches = (row, cat) => cat === "all" || row.dataset.cat === cat;
+
+    for (const row of rows) {
+      row.hidden = !matches(row, selected);
     }
-    drawMatrix(currentSeed);
+    for (const span of filtersEl.querySelectorAll("[data-filter-label]")) {
+      const cat = span.dataset.filterLabel;
+      const count = rows.filter((r) => matches(r, cat)).length;
+      span.textContent = `${dict.categories[cat]} (${count})`;
+    }
+    const visibleCount = rows.filter((r) => !r.hidden).length;
+    if (filterStatus) filterStatus.textContent = dict.showingCount(visibleCount);
   }
 
   function applyLang(lang) {
     currentLang = lang;
     root.setAttribute("lang", lang);
-    localStorage.setItem("re_lang", lang);
-    langBtn.textContent = lang === "en" ? "ES" : "EN";
-
     const dict = I18N[lang];
+
+    langBtn.textContent = lang.toUpperCase();
+    langBtn.setAttribute(
+      "aria-label",
+      lang === "en" ? "Language: EN. Switch to Spanish" : "Idioma: ES. Cambiar a inglés"
+    );
+
+    const nav = document.getElementById("primaryNav");
+    if (nav) nav.setAttribute("aria-label", dict.navLabel);
+
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key] !== undefined) {
-        el.innerHTML = dict[key];
-      }
+      const k = el.getAttribute("data-i18n");
+      if (typeof dict[k] === "string") el.textContent = dict[k];
     });
 
-    renderProjects();
-    renderSupport();
+    setRichText(document.getElementById("heroSub"), dict.heroSubParts);
+    setRichText(document.getElementById("tabpadDesc"), dict.tabpadDescParts);
+    setRichText(document.getElementById("chocoDesc"), dict.chocoDescParts);
+    setRichText(document.getElementById("inzoneDesc"), dict.inzoneDescParts);
+
+    document.querySelectorAll("[data-project-desc]").forEach((el) => {
+      const slug = el.getAttribute("data-project-desc");
+      if (dict.projects[slug]) el.textContent = dict.projects[slug];
+    });
+
+    const padOut = document.getElementById("padOut");
+    if (padOut && padSlots.size === 0) padOut.textContent = dict.padIdle;
+
+    applyTheme(currentTheme);
+    updateFilters();
   }
 
-  function renderProjects() {
-    const dict = I18N[currentLang];
-    const items = currentFilter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === currentFilter);
+  langBtn.addEventListener("click", () => {
+    const next = currentLang === "en" ? "es" : "en";
+    store.set("re_lang", next);
+    applyLang(next);
+  });
 
-    grid.innerHTML = items.map((p) => {
-      const media = p.thumb
-        ? `<img class="project-thumb" src="${p.thumb}" alt="${p.name} preview" loading="lazy">`
-        : p.iconThumb
-          ? `<div class="project-thumb--icon"><img src="${p.iconThumb}" alt="${p.name} icon" loading="lazy"></div>`
-          : "";
+  themeBtn.addEventListener("click", () => {
+    const next = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+    explicitTheme = next;
+    store.set("re_theme", next);
+    applyTheme(next);
+  });
 
-      const swatches = p.swatches
-        ? `<div class="swatch-row">${p.swatches.map((s) =>
-            `<span class="swatch-chip" style="--swatch-bg:${s.bg};--swatch-fg:${s.fg};--swatch-acc:${s.acc}"><i></i>${s.label}</span>`
-          ).join("")}</div>`
-        : "";
+  lightQuery.addEventListener("change", () => {
+    if (explicitTheme === null) applyTheme(lightQuery.matches ? "light" : "oled");
+  });
 
-      const liveBtn = p.liveUrl
-        ? `<a class="link-btn link-btn--primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${dict.launchApp}</a>`
-        : "";
-
-      return `
-        <article class="project-card">
-          ${media}
-          <div class="project-body">
-            <div class="card-top">
-              <span class="lang-tag mono"><i class="lang-dot" style="--c:${p.langColor}"></i>${p.lang}</span>
-            </div>
-            <h3>${p.name}</h3>
-            <p>${p.desc[currentLang]}</p>
-            ${swatches}
-            <ul class="chip-list mono">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-            <div class="card-actions">
-              ${liveBtn}
-              <a class="link-btn" href="https://github.com/RavenEibu/${p.repo}" target="_blank" rel="noopener noreferrer">${p.liveUrl ? dict.sourceCode : dict.viewCode}</a>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
+  if (filtersEl) {
+    filtersEl.addEventListener("change", updateFilters);
+    filtersEl.hidden = false;
   }
 
-  function renderSupport() {
-    const dict = I18N[currentLang];
-    const cards = [];
-
-    if (FUNDING_CONFIG.kofi) {
-      cards.push(`
-        <a class="support-btn" href="https://ko-fi.com/${FUNDING_CONFIG.kofi}" target="_blank" rel="noopener noreferrer">
-          <span>${dict.supportKofiTitle}<small>${dict.supportKofiSub}</small></span>
-          <span class="mono">Ko-fi &#8599;</span>
-        </a>
-      `);
-    }
-
-    if (FUNDING_CONFIG.cafecito) {
-      cards.push(`
-        <a class="support-btn" href="https://cafecito.app/${FUNDING_CONFIG.cafecito}" target="_blank" rel="noopener noreferrer">
-          <span>${dict.supportCafeTitle}<small>${dict.supportCafeSub}</small></span>
-          <span class="mono">Cafecito &#8599;</span>
-        </a>
-      `);
-    }
-
-    cards.push(`
-      <a class="support-btn" href="https://github.com/RavenEibu" target="_blank" rel="noopener noreferrer">
-        <span>${dict.supportGithubTitle}<small>${dict.supportGithubSub}</small></span>
-        <span class="mono">GitHub &#8599;</span>
-      </a>
-    `);
-
-    if (!FUNDING_CONFIG.kofi && !FUNDING_CONFIG.cafecito) {
-      cards.push(`
-        <a class="support-btn" href="https://raveneibu.github.io/choco-editor/" target="_blank" rel="noopener noreferrer">
-          <span>${dict.supportChocoTitle}<small>${dict.supportChocoSub}</small></span>
-          <span class="mono">Live &#8599;</span>
-        </a>
-      `);
-    }
-
-    supportEl.innerHTML = cards.join("");
-  }
-
-  // Seeded dot-matrix canvas (homage to pixels-wallpaper-generator)
+  // Hero HiDPI pointer-reactive dot matrix (PIX-02 homage)
   function mulberry32(a) {
     return function() {
       let t = a += 0x6D2B79F5;
@@ -373,76 +318,314 @@
     };
   }
 
-  function drawMatrix(seed) {
-    const canvas = document.getElementById("dotCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const w = canvas.width;
-    const h = canvas.height;
-    const rand = mulberry32(seed);
+  const dotCanvas = document.getElementById("dotCanvas");
+  let currentSeed = 211;
+  let dots = [], mw = 0, mh = 0, mx = -999, my = -999, mRaf = 0;
 
-    ctx.fillStyle = currentTheme === "light" ? "#0b1020" : "#020306";
-    ctx.fillRect(0, 0, w, h);
+  function buildMatrix() {
+    if (!dotCanvas) return;
+    const rect = dotCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    mw = rect.width;
+    mh = rect.height;
+    dotCanvas.width = Math.max(1, Math.round(mw * dpr));
+    dotCanvas.height = Math.max(1, Math.round(mh * dpr));
+    const ctx = dotCanvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dotCanvas.width / mw, 0, 0, dotCanvas.height / mh, 0, 0);
 
-    const palettes = [
-      ["#22d3ee", "#a855f7", "#39ff14", "#ff6a00"],
-      ["#00e5ff", "#ff2e88", "#ffd400", "#b388ff"],
-      ["#39ff14", "#b388ff", "#ff6a00", "#00e5ff"],
-      ["#ffb000", "#ff3b30", "#39ff14", "#22d3ee"]
-    ];
-    const pal = palettes[seed % palettes.length];
+    const rand = mulberry32(currentSeed);
+    const pal = ["#4CC9F0", "#FFB000", "#FF6B9A"];
+    dots = [];
     const step = 16;
-    const pad = 16;
-
-    for (let y = pad; y <= h - pad; y += step) {
-      for (let x = pad; x <= w - pad; x += step) {
-        if (rand() > 0.52) continue;
-        const shade = 0.35 + rand() * 0.65;
-        const color = pal[Math.floor(rand() * pal.length)];
-        const radius = 2.1 + rand() * 1.9;
-        ctx.globalAlpha = shade;
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
+    for (let y = step; y < mh - 8; y += step) {
+      for (let x = step; x < mw - 8; x += step) {
+        if (rand() < 0.46) {
+          dots.push({ x, y, c: pal[(rand() * 3) | 0], a: 0.25 + rand() * 0.55 });
+        }
       }
+    }
+    paintMatrix();
+  }
+
+  function paintMatrix() {
+    mRaf = 0;
+    if (!dotCanvas) return;
+    const ctx = dotCanvas.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#07090C";
+    ctx.fillRect(0, 0, mw, mh);
+    for (const d of dots) {
+      const boost = reducedMotion.matches ? 0 : Math.max(0, 1 - Math.hypot(d.x - mx, d.y - my) / 96);
+      ctx.globalAlpha = Math.min(1, d.a + boost * 0.65);
+      ctx.fillStyle = d.c;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 2.0 + boost * 2.4, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
 
-  // Wire controls
-  langBtn.addEventListener("click", () => {
-    applyLang(currentLang === "en" ? "es" : "en");
-  });
+  function queueMatrix() {
+    if (!mRaf) mRaf = requestAnimationFrame(paintMatrix);
+  }
 
-  themeBtn.addEventListener("click", () => {
-    const next = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
-    applyTheme(next);
-  });
-
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => {
-        b.classList.remove("is-active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-selected", "true");
-      currentFilter = btn.getAttribute("data-filter") || "all";
-      renderProjects();
+  if (dotCanvas) {
+    dotCanvas.addEventListener("pointermove", (e) => {
+      if (reducedMotion.matches) return;
+      const r = dotCanvas.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+      queueMatrix();
     });
-  });
+    dotCanvas.addEventListener("pointerleave", () => {
+      mx = my = -999;
+      queueMatrix();
+    });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(buildMatrix).observe(dotCanvas);
+    } else {
+      window.addEventListener("resize", buildMatrix);
+    }
+  }
 
   const reseedBtn = document.getElementById("reseedBtn");
-  const seedValue = document.getElementById("seedValue");
-  if (reseedBtn && seedValue) {
+  const seedVal = document.getElementById("seedValue");
+  if (reseedBtn && seedVal) {
     reseedBtn.addEventListener("click", () => {
       currentSeed = Math.floor(10 + Math.random() * 980);
-      seedValue.textContent = String(currentSeed);
-      drawMatrix(currentSeed);
+      seedVal.textContent = String(currentSeed);
+      buildMatrix();
     });
   }
 
-  applyTheme(currentTheme);
+  // Interactive TabPad Touch Slot Demo
+  const padCanvas = document.getElementById("padCanvas");
+  const padOut = document.getElementById("padOut");
+  const padSlots = new Map();
+  const slotColors = ["#4CC9F0", "#B98CFF", "#3FD66B", "#FFB000", "#FF6B9A"];
+  let padVisible = true;
+  let padW = 0, padH = 0;
+
+  if (padCanvas && padOut) {
+    const g = padCanvas.getContext("2d");
+
+    function sizePad() {
+      const r = padCanvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      padW = r.width;
+      padH = r.height;
+      padCanvas.width = Math.max(1, Math.round(padW * dpr));
+      padCanvas.height = Math.max(1, Math.round(padH * dpr));
+      g.setTransform(padCanvas.width / padW, 0, 0, padCanvas.height / padH, 0, 0);
+    }
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(sizePad).observe(padCanvas);
+    }
+    sizePad();
+
+    const pos = (e) => {
+      const r = padCanvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    function reportPad() {
+      if (padSlots.size === 0) {
+        padOut.textContent = I18N[currentLang].padIdle;
+        return;
+      }
+      const list = [...padSlots.values()].map((s) => `S${s.n}(${s.x | 0},${s.y | 0})`).join(" · ");
+      padOut.textContent = `${padSlots.size} ${padSlots.size === 1 ? "contact" : "contacts"} — ${list}`;
+    }
+
+    padCanvas.addEventListener("pointerdown", (e) => {
+      padCanvas.setPointerCapture(e.pointerId);
+      const used = new Set([...padSlots.values()].map((s) => s.n));
+      let n = 0;
+      while (used.has(n)) n++;
+      const p = pos(e);
+      padSlots.set(e.pointerId, { n, x: p.x, y: p.y });
+      g.fillStyle = slotColors[n % slotColors.length];
+      g.beginPath();
+      g.arc(p.x, p.y, 5, 0, Math.PI * 2);
+      g.fill();
+      reportPad();
+    });
+
+    padCanvas.addEventListener("pointermove", (e) => {
+      const s = padSlots.get(e.pointerId);
+      if (!s) return;
+      const p = pos(e);
+      g.strokeStyle = slotColors[s.n % slotColors.length];
+      g.lineWidth = 3;
+      g.lineCap = "round";
+      g.beginPath();
+      g.moveTo(s.x, s.y);
+      g.lineTo(p.x, p.y);
+      g.stroke();
+      s.x = p.x;
+      s.y = p.y;
+      reportPad();
+    });
+
+    for (const ev of ["pointerup", "pointercancel"]) {
+      padCanvas.addEventListener(ev, (e) => {
+        padSlots.delete(e.pointerId);
+        if (reducedMotion.matches && padSlots.size === 0) {
+          g.clearRect(0, 0, padW, padH);
+        }
+        reportPad();
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        padVisible = entries[0]?.isIntersecting ?? true;
+      }).observe(padCanvas);
+    }
+
+    (function fadePad() {
+      if (padVisible && !reducedMotion.matches && padW && padH) {
+        g.globalCompositeOperation = "destination-out";
+        g.fillStyle = "rgba(0, 0, 0, 0.045)";
+        g.fillRect(0, 0, padW, padH);
+        g.globalCompositeOperation = "source-over";
+      }
+      requestAnimationFrame(fadePad);
+    })();
+  }
+
+  // Interactive Choco Pedal switches
+  const pedalDemo = document.getElementById("pedalDemo");
+  const pedalSeg = document.getElementById("pedalSeg");
+  const pedalMsg = document.getElementById("pedalMsg");
+  if (pedalDemo && pedalSeg && pedalMsg) {
+    pedalDemo.addEventListener("click", (e) => {
+      const sw = e.target.closest(".footswitch");
+      if (!sw) return;
+      pedalDemo.querySelectorAll(".footswitch").forEach((b) => {
+        const active = b === sw;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      pedalSeg.textContent = sw.dataset.seg || "0A";
+      pedalMsg.textContent = sw.dataset.msg || "";
+    });
+  }
+
+  // Interactive INZONE Mixer faders
+  const fGame = document.getElementById("faderGame");
+  const fChat = document.getElementById("faderChat");
+  const fMic = document.getElementById("faderMic");
+  const vGame = document.getElementById("valGame");
+  const vChat = document.getElementById("valChat");
+  const vMic = document.getElementById("valMic");
+  const balOut = document.getElementById("balanceReadout");
+  function syncMixer() {
+    if (!fGame || !fChat || !fMic) return;
+    const g = Number(fGame.value), c = Number(fChat.value), m = Number(fMic.value);
+    vGame.textContent = `${g}%`;
+    vChat.textContent = `${c}%`;
+    vMic.textContent = `${m}%`;
+    const sum = g + c || 1;
+    const gp = Math.round((g / sum) * 100);
+    balOut.textContent = `BAL ${gp} / ${100 - gp}`;
+  }
+  [fGame, fChat, fMic].forEach((el) => el && el.addEventListener("input", syncMixer));
+  syncMixer();
+
+  // Interactive EVA Noctis swatches
+  const evaWidget = document.getElementById("evaWidget");
+  const evaTerm = document.getElementById("evaTerm");
+  const evaTermName = document.getElementById("evaTermName");
+  if (evaWidget && evaTerm && evaTermName) {
+    evaWidget.querySelectorAll(".swatch-btn").forEach((b) => {
+      const dot = b.querySelector("i");
+      if (dot && b.dataset.acc) dot.style.background = b.dataset.acc;
+    });
+    evaWidget.addEventListener("click", (e) => {
+      const b = e.target.closest(".swatch-btn");
+      if (!b) return;
+      evaWidget.querySelectorAll(".swatch-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      evaTerm.style.setProperty("--t-bg", b.dataset.bg);
+      evaTerm.style.setProperty("--t-fg", b.dataset.fg);
+      evaTerm.style.setProperty("--t-acc", b.dataset.acc);
+      evaTerm.style.setProperty("--t-kw", b.dataset.kw);
+      evaTermName.textContent = `"${b.dataset.name}"`;
+    });
+  }
+
+  // Copy git clone buttons
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const txt = btn.dataset.copy;
+      if (!txt || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const orig = I18N[currentLang].copyClone;
+        btn.textContent = I18N[currentLang].copied;
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      } catch {}
+    });
+  });
+
+  // Optional cached GitHub stars enhancement (graceful, silent fallback)
+  async function refreshStars() {
+    const key = "re_repo_stars_v1";
+    let cache = null;
+    try { cache = JSON.parse(store.get(key) || "null"); } catch {}
+    const valid = (n) => Number.isSafeInteger(n) && n >= 0;
+    const paint = (counts) => {
+      for (const row of rows) {
+        const slug = row.id.slice("project-".length);
+        const n = counts?.[slug];
+        const snap = /^\d+$/.test(row.dataset.stars || "") ? Number(row.dataset.stars) : null;
+        const val = valid(n) ? n : snap;
+        const badge = row.querySelector("[data-star-count]");
+        if (!badge) continue;
+        if (valid(val) && val > 0) {
+          badge.hidden = false;
+          badge.textContent = `★ ${val}`;
+          badge.setAttribute("aria-label", `${val} GitHub stars`);
+        } else {
+          badge.hidden = true;
+        }
+      }
+    };
+    paint(cache?.counts);
+    if (cache && Date.now() - cache.time < 6 * 60 * 60 * 1000) return;
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3500);
+    try {
+      const res = await fetch("https://api.github.com/users/RavenEibu/repos?per_page=100", {
+        signal: ctrl.signal,
+        credentials: "omit",
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) return;
+      const list = await res.json();
+      if (!Array.isArray(list)) return;
+      const counts = { ...(cache?.counts || {}) };
+      for (const row of rows) {
+        const slug = row.id.slice("project-".length);
+        const found = list.find((r) => r && r.name === slug && r.fork === false);
+        if (found && valid(found.stargazers_count)) counts[slug] = found.stargazers_count;
+      }
+      paint(counts);
+      store.set(key, JSON.stringify({ time: Date.now(), counts }));
+    } catch {} finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   applyLang(currentLang);
+  buildMatrix();
+  refreshStars();
 })();

@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#39ff14"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#05060a"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="url(#g)" stroke-width="2.5"/>
-  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="24" letter-spacing="-1" fill="#f8fafc">RE</text>
+  <rect width="64" height="64" rx="14" fill="#07090C"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2A313C" stroke-width="2"/>
+  <g fill="#2A313C">
+    <circle cx="32" cy="18" r="5.5"/>
+    <circle cx="18" cy="32" r="5.5"/>
+    <circle cx="46" cy="32" r="5.5"/>
+    <circle cx="18" cy="46" r="5.5"/>
+    <circle cx="32" cy="46" r="5.5"/>
+    <circle cx="46" cy="46" r="5.5"/>
+  </g>
+  <circle cx="18" cy="18" r="5.5" fill="#4CC9F0"/>
+  <circle cx="32" cy="32" r="5.5" fill="#FFB000"/>
+  <circle cx="46" cy="18" r="5.5" fill="#FF6B9A"/>
 </svg>
