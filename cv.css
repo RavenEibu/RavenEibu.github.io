@@ -266,6 +266,8 @@ a:hover { color: var(--sys); }
   .cv-skills dd { margin-bottom: 6px; }
 }
 
+.cv-continuation { display: none; }
+
 @page {
   size: A4;
   margin: 12mm 14mm;
@@ -277,34 +279,44 @@ a:hover { color: var(--sys); }
     --bg: #FFFFFF;
     --surface: #FFFFFF;
     --surface-2: #FFFFFF;
-    --line: #C5CBD3;
+    --line: #AAAAAA;
     --text: #111111;
-    --muted: #333333;
-    --soft: #555555;
-    --sys: #084F66;
+    --muted: #111111;
+    --soft: #333333;
+    --sys: #111111;
   }
 
   html, body {
     background: #FFFFFF;
     color: #111111;
-    font-size: 9.2pt;
-    line-height: 1.38;
+    font-size: 9.8pt;
+    line-height: 1.3;
   }
 
   .cv-toolbar, .skip-link { display: none !important; }
-  .sheet { max-width: none; margin: 0; padding: 0; border: 0; }
-  .cv-head { padding-bottom: 3mm; }
-  .cv-name { font-size: 24pt; }
-  .cv-headline { font-size: 13pt; margin-top: 1.5mm; }
-  .cv-meta { font-size: 8.2pt; }
-  .cv-row { grid-template-columns: 26mm minmax(0, 1fr); gap: 4mm; margin-top: 2.8mm; padding-top: 2.8mm; }
-  .cv-label { font-size: 8pt; }
-  .cv-item { margin-bottom: 2.2mm; break-inside: avoid; }
-  .cv-head { break-inside: avoid; }
+  .sheet { width: auto; max-width: none; margin: 0; padding: 0; border: 0; }
+  .cv-page + .cv-page { break-before: page; }
+  .cv-head, .cv-meta, .cv-row, .cv-skills { display: block; }
+  .cv-head { padding-bottom: 1.2mm; break-inside: avoid; }
+  .cv-name { font: 700 22pt/1.05 var(--font-display); }
+  .cv-headline { margin: 1mm 0; font: 600 10.5pt/1.25 var(--font-body); font-style: normal; }
+  .cv-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0; }
+  .cv-meta, .cv-status, .cv-sub { font-size: 8.8pt; }
+  .cv-meta > * + * { margin-inline-start: 2.5mm; }
+  .cv-continuation { display: block; margin: 0 0 2mm; font-size: 9pt; color: #444444; }
+  .cv-row { margin: 2.2mm 0 0; padding: 1.5mm 0 0; border-top: 0.2mm solid var(--line); }
+  .cv-label { margin: 0 0 1mm; font-size: 10pt; letter-spacing: 0.04em; }
+  .cv-item { margin-bottom: 1.6mm; break-inside: avoid; }
+  .cv-item h3 { font-size: 10pt; margin: 0 0 0.5mm; }
+  .cv-status { display: block; margin: 0; }
+  .cv-skills dt, .cv-skills dd { display: inline; font-size: 9.4pt; }
+  .cv-skills dt::after { content: ": "; }
+  .cv-skills dd::after { content: ""; display: block; margin-bottom: 0.6mm; }
+  p, dl, ul { margin: 0 0 0.8mm; }
+  ul, .cv-item ul, .cv-projects, .cv-edu { padding-left: 4mm; }
+  li, .cv-item li, .cv-projects li, .cv-edu li { font-size: 9.4pt; margin-bottom: 0.7mm; break-inside: avoid; }
+  .cv-also { margin-left: 0; }
   h2, h3 { break-after: avoid; }
-  .cv-item h3 { font-size: 9.4pt; }
-  .cv-item li, .cv-projects li, .cv-edu li { font-size: 8.8pt; margin-bottom: 1mm; }
-  .cv-skills { font-size: 8.5pt; gap: 1.2mm 3.5mm; }
-  .cv-skills dd { font-size: 8pt; }
-  a { color: inherit; text-decoration: none; }
+  p, li { orphans: 2; widows: 2; }
+  a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
 }

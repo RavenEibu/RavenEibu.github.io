@@ -812,3 +812,120 @@ h2 { font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.05; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---- Experience: Netcool signal path ---- */
+.ledger-main p.ledger-path { margin-top: 12px; font-size: 11.5px; line-height: 1.8; color: var(--soft); }
+
+/* ---- 02 / Flagship band (terminal surface in all three themes) ---- */
+.core {
+  background: var(--screen);
+  color: var(--screen-text);
+  border: 1px solid var(--screen-line);
+  border-top: 3px solid var(--led-sig);
+  border-radius: var(--r-lg);
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+.core-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  padding: 10px 24px;
+  background: var(--screen-2);
+  border-bottom: 1px solid var(--screen-line);
+  font-size: 12px; letter-spacing: 0.08em;
+}
+.core-bar > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.core-state { color: var(--led-sig); }
+.core-intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 40px; align-items: end; padding: 32px 24px 24px;
+}
+.core-intro h3 { font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 0.98; }
+.core-sub {
+  margin: 8px 0 0; font-family: var(--font-display); font-style: italic;
+  font-size: 1.6rem; line-height: 1.2; color: var(--screen-soft);
+  font-variant-numeric: lining-nums;
+}
+.core-lead { margin: 0; color: var(--screen-soft); max-width: 56ch; font-size: 0.94rem; }
+
+.core-fig { margin: 0; padding: 0 24px; }
+.pipe {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;
+}
+.stage {
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  padding: 14px;
+  background: var(--screen-2);
+  border: 1px solid var(--screen-line);
+  border-top: 2px solid var(--led);
+  border-radius: var(--r-md);
+}
+.stage:not(:last-child)::after {
+  content: ""; position: absolute; top: 50%; right: -16px;
+  width: 8px; height: 8px;
+  border-top: 2px solid var(--screen-soft); border-right: 2px solid var(--screen-soft);
+  transform: translateY(-50%) rotate(45deg);
+}
+.stage p { margin: 0; }
+.stage-tag { font-size: 11px; letter-spacing: 0.08em; color: var(--led); }
+.stage h4 { margin: 0; font-family: var(--font-body); font-size: 0.98rem; font-weight: 650; line-height: 1.3; }
+.stage-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; }
+.stage-files li { padding: 3px 8px; border: 1px solid var(--screen-line); border-radius: var(--r-sm); background: var(--screen); overflow-wrap: anywhere; }
+.stage-note { font-size: 0.83rem; line-height: 1.5; color: var(--screen-soft); }
+.stage p.stage-out { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--screen-line); font-size: 11px; color: var(--screen-text); }
+
+.substrate {
+  position: relative; margin-top: 22px; padding: 12px 16px;
+  display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; text-align: center;
+  border: 1px dashed var(--led-sys); border-radius: var(--r-md);
+  font-size: 11.5px; color: var(--screen-soft);
+}
+.substrate strong { color: var(--led-sys); letter-spacing: 0.1em; font-weight: 600; }
+.substrate::before, .substrate::after {
+  content: ""; position: absolute; top: -23px; height: 22px; width: 0;
+  border-left: 1px dashed var(--led-sys);
+}
+.substrate::before { left: 12%; }
+.substrate::after { right: 12%; }
+
+.core-proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; padding: 24px; }
+.proof { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--screen-line); border-radius: var(--r-md); font-size: 11.5px; }
+.proof figcaption { padding: 8px 12px; background: var(--screen-2); border-bottom: 1px solid var(--screen-line); color: var(--screen-soft); }
+.proof pre { margin: 0; padding: 12px; font: inherit; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.core-laws {
+  list-style: none; margin: 0; padding: 12px 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
+  border-top: 1px solid var(--screen-line); background: var(--screen-2);
+  font-size: 11.5px; color: var(--led-sys); counter-reset: law;
+}
+.core-laws li::before { counter-increment: law; content: counter(law, decimal-leading-zero) " "; color: var(--screen-soft); }
+
+.shipped-head { font-size: 1.75rem; margin: 0 0 16px; }
+
+/* ---- 03 / Lab grid ---- */
+.lab-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lab-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 22px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface);
+}
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--soft); }
+.lab-badge { color: var(--sig); border: 1px dashed var(--sig); border-radius: var(--r-sm); padding: 0 7px; font-size: 11px; letter-spacing: 0.06em; }
+.lab-card h3 { font-size: 1.9rem; line-height: 1.1; }
+.lab-card p { margin: 0; font-size: 0.92rem; color: var(--muted); overflow-wrap: anywhere; }
+.lab-card p.lab-stack { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--soft); }
+
+@media (min-width: 781px) and (max-width: 960px) { html { scroll-padding-top: 92px; } }
+@media (max-width: 960px) {
+  .core-intro, .core-proof { grid-template-columns: minmax(0, 1fr); }
+  .pipe { grid-template-columns: minmax(0, 1fr); }
+  .stage:not(:last-child)::after { top: auto; bottom: -16px; right: 50%; transform: rotate(135deg); }
+  .substrate::before, .substrate::after { display: none; }
+}
+@media (max-width: 640px) {
+  .lab-grid { grid-template-columns: minmax(0, 1fr); }
+  .core-bar, .core-laws { padding-inline: 16px; }
+  .core-intro { padding: 24px 16px 18px; }
+  .core-fig { padding: 0 16px; }
+  .core-proof { padding: 18px 16px; }
+}
