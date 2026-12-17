@@ -90,11 +90,12 @@
       filterLegend: "Filter projects by category",
       categories: {
         all: "All",
+        fw: "FW · AI & Context",
         sys: "SYS · Linux & Hardware",
         sig: "SIG · Audio & MIDI",
         pix: "PIX · Visuals & Themes"
       },
-      showingCount: (n) => `Showing ${n} of 8 public repositories`,
+      showingCount: (n, total) => `Showing ${n} of ${total} public repositories`,
       skillsKicker: "04 / STACK & CREDENTIALS",
       skillsTitle: "Technical Stack",
       skillsDesc: "Tools, operating systems, databases, and interfaces used in production and public repositories.",
@@ -134,6 +135,7 @@
       ghSupportSub: "Source code, releases, and issues",
       footerNote: "GitHub Pages · Self-hosted fonts · Zero analytics",
       projects: {
+        "aucten": "Provider-neutral BYO-AI / BYO-Storage context and learning framework (Git, Google Drive, Notion, local, S3). Zero-CLI cloud start + zero-dependency Python CLI on PyPI (v0.11.0, 26 commands, SQLite FTS5 retrieval, 30 active + 99 MIT skills).",
         "tabpad": "Android tablet as a native Linux 10-finger multitouch trackpad over Wi-Fi UDP (:6970), USB ADB (:6969), or Bluetooth RFCOMM, with OLED shift and OpenRGB sync. MIT.",
         "gnome-scale-duel": "GTK4/libadwaita blind elimination bracket for comparing GNOME Wayland display scales via live Mutter DisplayConfig transitions (single-monitor), EDID PPI detection, or GSettings text-scaling. MIT.",
         "asus-microphone-mute-light-driver": "Installer adding a scoped audio-group udev rule and an unprivileged systemd user watcher (PipeWire/PulseAudio or ALSA) with 0.2s burst coalescing and watchdog. GPL-3.0.",
@@ -229,11 +231,12 @@
       filterLegend: "Filtrar proyectos por categoría",
       categories: {
         all: "Todos",
+        fw: "FW · IA y Contexto",
         sys: "SYS · Linux y Hardware",
         sig: "SIG · Audio y MIDI",
         pix: "PIX · Visuales y Temas"
       },
-      showingCount: (n) => `Mostrando ${n} de 8 repositorios públicos`,
+      showingCount: (n, total) => `Mostrando ${n} de ${total} repositorios públicos`,
       skillsKicker: "04 / STACK Y CREDENCIALES",
       skillsTitle: "Stack Técnico",
       skillsDesc: "Herramientas, sistemas operativos, bases de datos e interfaces usadas en producción y repos públicos.",
@@ -273,6 +276,7 @@
       ghSupportSub: "Código fuente, releases e issues",
       footerNote: "GitHub Pages · Fuentes autoalojadas · Cero analíticas",
       projects: {
+        "aucten": "Framework de contexto y aprendizaje BYO-AI / BYO-Storage (Git, Google Drive, Notion, local, S3). Arranque cero-CLI en chats web + CLI Python sin dependencias en PyPI (v0.11.0, 26 comandos, recuperación citada SQLite FTS5, 30 skills activas + 99 MIT).",
         "tabpad": "Tablet Android como trackpad multitouch nativo de Linux (10 dedos) por Wi-Fi UDP (:6970), USB ADB (:6969) o Bluetooth RFCOMM, con pixel-shift OLED y sync OpenRGB. MIT.",
         "gnome-scale-duel": "Torneo a ciegas en GTK4/libadwaita para comparar escalados de pantalla en GNOME Wayland vía Mutter DisplayConfig real (un monitor), detección EDID de PPI o texto GSettings. MIT.",
         "asus-microphone-mute-light-driver": "Instalador que configura una regla udev acotada al grupo audio y un servicio systemd de usuario sin privilegios (PipeWire/PulseAudio o ALSA) con coalescing 0,2s y watchdog. GPL-3.0.",
@@ -287,7 +291,7 @@
 
   Object.assign(I18N.en, {
     docTitle: "Agustín Arce Martínez — Developer Team Leader · Netcool, Linux & Rust",
-    docDesc: "Agustín Arce Martínez (@RavenEibu). Developer Team Leader: IBM Netcool monitoring, RHEL/Solaris/Linux infrastructure, Aucten (BYO-AI context framework), and open-source Linux tools.",
+    docDesc: "Agustín Arce Martínez (@RavenEibu). Developer Team Leader: IBM Netcool monitoring, RHEL/Solaris/Linux infrastructure, Aucten v0.11.0 (BYO-AI / BYO-Storage context framework on PyPI), and open-source Linux tools.",
     navProfile: "01.experience",
     navBench: "02.flagship",
     navLab: "03.lab",
@@ -296,7 +300,7 @@
     navSupport: "06.support",
     location: "SAN LUIS, AR · DEVELOPER TEAM LEADER · 7+ YRS",
     heroSignature: "Netcool team lead. Linux, Rust, and agent tooling.",
-    heroLead: "At Avanzit Tecnología S.A. since 2019, leading the Netcool development team since July 2020: probes, ObjectServer, Impact, Oracle, Solaris, and RHEL in 24×7 telecom operations. Outside work I build Aucten (a BYO-AI context framework), Ansible-managed Linux/ZFS NAS infrastructure over ZeroTier, and local-first tools for Linux, Android, and MIDI hardware.",
+    heroLead: "At Avanzit Tecnología S.A. since 2019, leading the Netcool development team since July 2020: probes, ObjectServer, Impact, Oracle, Solaris, and RHEL in 24×7 telecom operations. Outside work I build Aucten (v0.11.0 on PyPI: a BYO-AI, BYO-Storage context framework), Ansible-managed Linux/ZFS NAS infrastructure over ZeroTier, and local-first tools for Linux, Android, and MIDI hardware.",
     ctaCore: "Flagship architecture",
     ctaCv: "View CV",
     profileKicker: "01 / EXPERIENCE",
@@ -325,27 +329,29 @@
     d3B5: "Audit fleet compliance and monitor hosts with Beszel (hub and agents)",
     benchKicker: "02 / FLAGSHIP ARCHITECTURE",
     benchTitle: "Framework & Hardware Tools",
-    benchDesc: "One framework in development and three published tools that connect hardware to Linux.",
-    coreState: "IN DEVELOPMENT · PRIVATE REPOSITORY",
-    coreSub: "Your knowledge, rules, and learning system for any AI",
-    coreLead: "Built to grow and learn with you or your team, always under human control. Your repository holds the verified data, standards, and skills — outside any single vendor — from personal finance and building architecture (CAD) to multi-team enterprise operations. Deterministic routing and verification gates keep work auditable and reliable from 27B+ local LLMs up to frontier cloud models.",
-    coreCaption: "Architecture in four stages: provider adapters, deterministic router, verification gates, and governed self-learning across multiple topologies, all reading from one canonical Git repository.",
-    s1Title: "Thin entry points",
-    s1Note: "A few lines per vendor. They point to one bootstrap contract and carry no duplicate policy.",
-    s2Title: "Deterministic routing",
-    s2Note: "Resolves active project and exact task files offline before broad search. Unknown or ambiguous names exit with code 3.",
-    s3Title: "Verification gates",
-    s3Note: "A claim cannot outrank its evidence, a stale revision blocks the write, and the write contract reads the SHA back.",
-    s4Title: "Self-learning & multi-vendor",
-    s4Note: "Captures durable lessons across any provider, distills them into Git patches or new domain skills, and promotes only after human approval.",
-    subTitle: "BYO GIT REPOSITORY · SINGLE SOURCE OF TRUTH",
-    subBody: "Context · policy · architecture · pointer-only project registry. Models are ephemeral; durable state returns here.",
-    proof1: "Router: one request, two startup files (offline)",
-    proof2: "Claim gate: a report is not a deployment",
+    benchDesc: "One published AI context framework on PyPI and three tools that connect hardware to Linux.",
+    coreState: "LIVE ON PYPI · v0.11.0 · PUBLIC",
+    coreSub: "Switch AI. Keep your context.",
+    coreLead: "Your knowledge, rules, and learning system for any AI, any storage, and anyone. Start with zero CLI in any web chat over Google Drive or Notion, or install the zero-dependency Python CLI (26 subcommands, 30 active + 99 MIT skills) for offline SQLite FTS5 cited retrieval, deterministic routing, bounded slicing, and cooperative team gates — from local 27B+ LLMs to frontier cloud models.",
+    coreCaption: "Architecture in four stages: thin adapters and zero-CLI cloud start, deterministic routing and FTS5 cited retrieval, freshness and replay verification gates, and proactive self-learning across any user-owned storage backend.",
+    coreDocs: "Live Docs ↗",
+    copyPipx: "Copy pipx install",
+    s1Title: "Any AI, zero lock-in",
+    s1Note: "Thin provider shims for CLIs/IDEs plus a 4-URL raw starter for web chats (verified live on Gemini web + Google Drive).",
+    s2Title: "Deterministic routing & FTS5",
+    s2Note: "Resolves projects, numeric tickets, and task slugs offline, builds cited context packs, and slices long capsules cleanly for 27B models.",
+    s3Title: "Verification & replay gates",
+    s3Note: "Claims cannot outrank evidence, stale revisions block writes, and 8 adversarial replay cases enforce authority and privacy boundaries.",
+    s4Title: "Proactive continuity & skills",
+    s4Note: "Updates active state each material turn and proposes reusable rules or skills; solo users confirm inline, teams review via branches and PRs.",
+    subTitle: "BYO STORAGE · GIT · GOOGLE DRIVE · NOTION · LOCAL · S3",
+    subBody: "Tua scientia · Tuae leges · Quavis mente. Models are ephemeral; durable knowledge stays in storage you own.",
+    proof1: "Zero-dependency CLI from PyPI: setup, cited pack & health",
+    proof2: "Adversarial replay & semantic doctor (offline)",
     law1: "Route before search",
-    law2: "Known route before discovery",
-    law3: "Narrow before broad",
-    law4: "Runtime last · 27B+ tested",
+    law2: "Zero runtime deps (PyPI 0.11.0)",
+    law3: "Claude → Codex handoff verified",
+    law4: "Local 27B+ to cloud · Auto i18n",
     shippedTitle: "Published tools",
     labKicker: "03 / LAB",
     labTitle: "In Development",
@@ -388,7 +394,7 @@
 
   Object.assign(I18N.es, {
     docTitle: "Agustín Arce Martínez — Developer Team Leader · Netcool, Linux y Rust",
-    docDesc: "Agustín Arce Martínez (@RavenEibu). Jefe de equipo de desarrollo: monitoreo IBM Netcool, infraestructura RHEL/Solaris/Linux, Aucten (framework de contexto BYO-AI) y herramientas open-source para Linux.",
+    docDesc: "Agustín Arce Martínez (@RavenEibu). Jefe de equipo de desarrollo: monitoreo IBM Netcool, infraestructura RHEL/Solaris/Linux, Aucten v0.11.0 (framework BYO-AI / BYO-Storage en PyPI) y herramientas open-source para Linux.",
     navProfile: "01.experiencia",
     navBench: "02.destacado",
     navLab: "03.lab",
@@ -397,7 +403,7 @@
     navSupport: "06.apoyar",
     location: "SAN LUIS, AR · DEVELOPER TEAM LEADER · 7+ AÑOS",
     heroSignature: "Líder de equipo Netcool. Linux, Rust y herramientas para agentes.",
-    heroLead: "En Avanzit Tecnología S.A. desde 2019, al frente del equipo de desarrollo Netcool desde julio de 2020: probes, ObjectServer, Impact, Oracle, Solaris y RHEL en operación telecom 24×7. Fuera del trabajo construyo Aucten (framework de contexto BYO-AI), infraestructura Linux y NAS ZFS sobre ZeroTier con Ansible, y herramientas locales para Linux, Android y hardware MIDI.",
+    heroLead: "En Avanzit Tecnología S.A. desde 2019, al frente del equipo de desarrollo Netcool desde julio de 2020: probes, ObjectServer, Impact, Oracle, Solaris y RHEL en operación telecom 24×7. Fuera del trabajo construyo Aucten (v0.11.0 en PyPI: framework de contexto BYO-AI y BYO-Storage), infraestructura Linux y NAS ZFS sobre ZeroTier con Ansible, y herramientas locales para Linux, Android y hardware MIDI.",
     ctaCore: "Arquitectura destacada",
     ctaCv: "Ver CV",
     profileKicker: "01 / EXPERIENCIA",
@@ -426,27 +432,29 @@
     d3B5: "Audito el cumplimiento de la flota y monitoreo equipos con Beszel (hub y agentes)",
     benchKicker: "02 / ARQUITECTURA DESTACADA",
     benchTitle: "Framework y herramientas de hardware",
-    benchDesc: "Un framework en desarrollo y tres herramientas publicadas que conectan hardware con Linux.",
-    coreState: "EN DESARROLLO · REPOSITORIO PRIVADO",
-    coreSub: "Tu base de conocimiento, criterio y aprendizaje para cualquier IA",
-    coreLead: "Pensado para crecer y aprender junto a vos o tu equipo, siempre bajo control humano. Tus datos verificados, estándares y skills viven en tu propio repositorio — sin atarte a un proveedor — desde finanzas personales y arquitectura (CAD) hasta operaciones empresariales multi-equipo. El ruteo determinístico y las compuertas de verificación mantienen cada cambio auditable, desde LLMs locales de 27B hasta modelos en la nube.",
-    coreCaption: "Arquitectura en cuatro etapas: adaptadores por proveedor, router determinístico, compuertas de verificación y autoaprendizaje gobernado sobre un repositorio Git canónico.",
-    s1Title: "Entradas mínimas",
-    s1Note: "Pocas líneas por proveedor. Apuntan a un único contrato de arranque sin duplicar política.",
-    s2Title: "Ruteo determinístico",
-    s2Note: "Resuelve el proyecto activo y los archivos exactos de la tarea offline antes de buscar. Si es ambiguo o desconocido corta con código 3.",
-    s3Title: "Compuertas de verificación",
-    s3Note: "Una afirmación no puede superar a su evidencia, una revisión vencida bloquea la escritura y el contrato vuelve a leer el SHA.",
-    s4Title: "Autoaprendizaje y skills",
-    s4Note: "Captura lecciones durables desde cualquier proveedor, las destila en parches Git o nuevas skills por caso y las promueve solo tras aprobación humana.",
-    subTitle: "REPOSITORIO GIT PROPIO · ÚNICA FUENTE DE VERDAD",
-    subBody: "Contexto · política · arquitectura · registro solo con punteros. Los modelos son efímeros; el estado durable vuelve acá.",
-    proof1: "Router: un pedido, dos archivos de arranque (offline)",
-    proof2: "Compuerta: un reporte no es un despliegue",
+    benchDesc: "Un framework de contexto para IA publicado en PyPI y tres herramientas que conectan hardware con Linux.",
+    coreState: "PUBLICADO EN PYPI · v0.11.0 · PÚBLICO",
+    coreSub: "Cambiá de IA. Conservá tu contexto.",
+    coreLead: "Tu sistema de conocimiento, reglas y aprendizaje para cualquier IA, cualquier almacenamiento y cualquier persona. Arrancá sin terminal desde un chat web sobre Google Drive o Notion, o instalá la CLI en Python sin dependencias (26 subcomandos, 30 skills activas + 99 MIT) para búsqueda citada offline con SQLite FTS5, ruteo determinístico, slicing acotado y compuertas de equipo — desde LLMs locales 27B+ hasta modelos en la nube.",
+    coreCaption: "Arquitectura en cuatro etapas: adaptadores mínimos y arranque cloud sin CLI, ruteo determinístico con recuperación citada FTS5, compuertas de frescura y replay, y aprendizaje proactivo sobre cualquier almacenamiento propio.",
+    coreDocs: "Docs en vivo ↗",
+    copyPipx: "Copiar pipx install",
+    s1Title: "Cualquier IA, sin encierro",
+    s1Note: "Adaptadores livianos para CLIs/IDEs y arranque de 4 URLs raw para chats web (validado en vivo en Gemini web + Google Drive).",
+    s2Title: "Ruteo determinístico y FTS5",
+    s2Note: "Resuelve proyectos, tickets numéricos y slugs de tarea offline, arma paquetes citados y recorta cápsulas largas para modelos 27B.",
+    s3Title: "Compuertas y replay",
+    s3Note: "Ninguna afirmación supera su evidencia, revisiones vencidas bloquean escrituras y 8 casos de replay validan autoridad y privacidad.",
+    s4Title: "Continuidad y auto-skills",
+    s4Note: "Actualiza el estado activo en cada turno material y propone reglas o skills; en modo solo confirmás al vuelo, en equipo por rama y PR.",
+    subTitle: "BYO STORAGE · GIT · GOOGLE DRIVE · NOTION · LOCAL · S3",
+    subBody: "Tua scientia · Tuae leges · Quavis mente. Los modelos pasan; el conocimiento durable queda en tu propio almacenamiento.",
+    proof1: "CLI sin dependencias en PyPI: arranque, búsqueda citada y salud",
+    proof2: "Replay adversarial y doctor semántico (offline)",
     law1: "Rutear antes de buscar",
-    law2: "Ruta conocida antes que descubrimiento",
-    law3: "Acotado antes que amplio",
-    law4: "Runtime al final · probado en 27B+",
+    law2: "Cero dependencias (PyPI 0.11.0)",
+    law3: "Traspaso Claude → Codex verificado",
+    law4: "Local 27B+ a nube · i18n auto",
     shippedTitle: "Herramientas publicadas",
     labKicker: "03 / LABORATORIO",
     labTitle: "En desarrollo",
@@ -550,7 +558,7 @@
       span.textContent = `${dict.categories[cat]} (${count})`;
     }
     const visibleCount = rows.filter((r) => !r.hidden).length;
-    if (filterStatus) filterStatus.textContent = dict.showingCount(visibleCount);
+    if (filterStatus) filterStatus.textContent = dict.showingCount(visibleCount, rows.length);
   }
 
   function applyLang(lang) {
@@ -616,14 +624,19 @@
   }
 
   document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.dataset.label = btn.textContent;
     btn.addEventListener("click", async () => {
       const txt = btn.dataset.copy;
       if (!txt || !navigator.clipboard) return;
       try {
         await navigator.clipboard.writeText(txt);
-        const orig = I18N[currentLang].copyClone;
+        const i18nKey = btn.getAttribute("data-i18n") || "copyClone";
+        const orig = I18N[currentLang][i18nKey] || btn.dataset.label || I18N[currentLang].copyClone;
         btn.textContent = I18N[currentLang].copied;
-        setTimeout(() => { btn.textContent = orig; }, 1500);
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = I18N[currentLang][i18nKey] || orig;
+        }, 1500);
       } catch {}
     });
   });
@@ -656,7 +669,7 @@
       ["kv-arr", "languages", ['"Python"', '"Bash"', '"Perl"', '"Rust"', '"C"', '"Kotlin"', '"Java"', '"JS"']],
       ["blank"],
       ["sec", "[building]"],
-      ["kv", "flagship", '"Aucten"'],
+      ["kv", "flagship", '"Aucten (v0.11.0 · PyPI)"'],
       ["kv-arr", "tools", ['"Specula"', '"OxideMD"']],
       ["kv", "education", '"UTN · TUP (2025-2027)"'],
       ["blank"],
@@ -678,6 +691,7 @@
     ];
 
     const PROJECTS_LIST = [
+      ["FW-00", "Aucten", "BYO-AI / BYO-Storage context framework (PyPI v0.11.0)", "https://raveneibu.github.io/aucten/"],
       ["SYS-01", "TabPad", "Android tablet -> native Linux multitouch trackpad", "https://github.com/RavenEibu/tabpad"],
       ["SIG-01", "Choco Editor", "Zero-install Web MIDI editor for M-VAVE Chocolate", "https://raveneibu.github.io/choco-editor/"],
       ["SIG-02", "Sony INZONE Buds", "PipeWire integration & GTK4 Game/Chat mixer", "https://github.com/RavenEibu/sony-inzone-buds-linux"],
@@ -791,18 +805,23 @@
     function renderAucten() {
       const pre = document.createElement("pre");
       pre.className = "term-pre";
-      pre.appendChild(span("tk-sec", "# Aucten (flagship · in active development)\n"));
+      pre.appendChild(span("tk-sec", "# Aucten v0.11.0 (flagship · live on PyPI)\n"));
       pre.appendChild(document.createTextNode(
         currentLang === "es"
-          ? "Tu base de conocimiento, criterio y aprendizaje para cualquier IA —\ncreciendo bajo control humano en cualquier flujo de trabajo.\n\n"
-          : "Your knowledge, rules, and learning system for any AI —\ngrowing under human control across any workflow.\n\n"
+          ? "Tu sistema de conocimiento, reglas y aprendizaje para cualquier IA\ny cualquier almacenamiento (Git, Google Drive, Notion, local, S3).\n\n"
+          : "Your knowledge, rules, and learning system for any AI\nand any storage (Git, Google Drive, Notion, local, S3).\n\n"
       ));
-      pre.appendChild(span("tk-key", "pillars   "));
-      pre.appendChild(document.createTextNode("BYO-AI · BYO-Repo · Routing · Evidence Gates\n"));
-      pre.appendChild(span("tk-key", "learning  "));
-      pre.appendChild(document.createTextNode("Shadow inbox -> human-approved skills & patches\n"));
-      pre.appendChild(span("tk-key", "models    "));
-      pre.appendChild(document.createTextNode("Local 27B+ LLMs to cloud frontier\n"));
+      pre.appendChild(span("tk-key", "install   "));
+      pre.appendChild(document.createTextNode("pipx install aucten  (Python 3.11+, zero runtime deps)\n"));
+      pre.appendChild(span("tk-key", "docs      "));
+      pre.appendChild(link("https://raveneibu.github.io/aucten/", "raveneibu.github.io/aucten/", true));
+      pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(span("tk-key", "pypi      "));
+      pre.appendChild(link("https://pypi.org/project/aucten/", "pypi.org/project/aucten/", true));
+      pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(span("tk-key", "repo      "));
+      pre.appendChild(link("https://github.com/RavenEibu/aucten", "github.com/RavenEibu/aucten", true));
+      pre.appendChild(document.createTextNode("\n"));
       pre.appendChild(span("tk-key", "section   "));
       pre.appendChild(link("#core", "Jump to #core ->", false));
       return pre;
