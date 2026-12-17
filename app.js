@@ -135,7 +135,7 @@
       ghSupportSub: "Source code, releases, and issues",
       footerNote: "GitHub Pages · Self-hosted fonts · Zero analytics",
       projects: {
-        "aucten": "Provider-neutral BYO-AI / BYO-Storage context and learning framework (Git, Google Drive, Notion, local, S3). Zero-CLI cloud start + zero-dependency Python CLI on PyPI (v0.11.0, 26 commands, SQLite FTS5 retrieval, 30 active + 99 MIT skills).",
+        "wayslate": "Provider-neutral BYO-AI / BYO-Storage context and learning framework (Git, Google Drive, Notion, local, S3). Zero-CLI cloud start + zero-dependency Python CLI on PyPI (v0.11.0, 26 commands, SQLite FTS5 retrieval, 30 active + 99 MIT skills).",
         "tabpad": "Android tablet as a native Linux 10-finger multitouch trackpad over Wi-Fi UDP (:6970), USB ADB (:6969), or Bluetooth RFCOMM, with OLED shift and OpenRGB sync. MIT.",
         "gnome-scale-duel": "GTK4/libadwaita blind elimination bracket for comparing GNOME Wayland display scales via live Mutter DisplayConfig transitions (single-monitor), EDID PPI detection, or GSettings text-scaling. MIT.",
         "asus-microphone-mute-light-driver": "Installer adding a scoped audio-group udev rule and an unprivileged systemd user watcher (PipeWire/PulseAudio or ALSA) with 0.2s burst coalescing and watchdog. GPL-3.0.",
@@ -276,7 +276,7 @@
       ghSupportSub: "Código fuente, releases e issues",
       footerNote: "GitHub Pages · Fuentes autoalojadas · Cero analíticas",
       projects: {
-        "aucten": "Framework de contexto y aprendizaje BYO-AI / BYO-Storage (Git, Google Drive, Notion, local, S3). Arranque cero-CLI en chats web + CLI Python sin dependencias en PyPI (v0.11.0, 26 comandos, recuperación citada SQLite FTS5, 30 skills activas + 99 MIT).",
+        "wayslate": "Framework de contexto y aprendizaje BYO-AI / BYO-Storage (Git, Google Drive, Notion, local, S3). Arranque cero-CLI en chats web + CLI Python sin dependencias en PyPI (v0.11.0, 26 comandos, recuperación citada SQLite FTS5, 30 skills activas + 99 MIT).",
         "tabpad": "Tablet Android como trackpad multitouch nativo de Linux (10 dedos) por Wi-Fi UDP (:6970), USB ADB (:6969) o Bluetooth RFCOMM, con pixel-shift OLED y sync OpenRGB. MIT.",
         "gnome-scale-duel": "Torneo a ciegas en GTK4/libadwaita para comparar escalados de pantalla en GNOME Wayland vía Mutter DisplayConfig real (un monitor), detección EDID de PPI o texto GSettings. MIT.",
         "asus-microphone-mute-light-driver": "Instalador que configura una regla udev acotada al grupo audio y un servicio systemd de usuario sin privilegios (PipeWire/PulseAudio o ALSA) con coalescing 0,2s y watchdog. GPL-3.0.",
@@ -291,7 +291,7 @@
 
   Object.assign(I18N.en, {
     docTitle: "Agustín Arce Martínez — Developer Team Leader · Netcool, Linux & Rust",
-    docDesc: "Agustín Arce Martínez (@RavenEibu). Developer Team Leader: IBM Netcool monitoring, RHEL/Solaris/Linux infrastructure, Aucten v0.11.0 (BYO-AI / BYO-Storage context framework on PyPI), and open-source Linux tools.",
+    docDesc: "Agustín Arce Martínez (@RavenEibu). Developer Team Leader: IBM Netcool monitoring, RHEL/Solaris/Linux infrastructure, Wayslate v0.11.0 (BYO-AI / BYO-Storage context framework on PyPI), and open-source Linux tools.",
     navProfile: "01.experience",
     navBench: "02.flagship",
     navLab: "03.lab",
@@ -300,7 +300,7 @@
     navSupport: "06.support",
     location: "SAN LUIS, AR · DEVELOPER TEAM LEADER · 7+ YRS",
     heroSignature: "Netcool team lead. Linux, Rust, and agent tooling.",
-    heroLead: "At Avanzit Tecnología S.A. since 2019, leading the Netcool development team since July 2020: probes, ObjectServer, Impact, Oracle, Solaris, and RHEL in 24×7 telecom operations. Outside work I build Aucten (v0.11.0 on PyPI: a BYO-AI, BYO-Storage context framework), Ansible-managed Linux/ZFS NAS infrastructure over ZeroTier, and local-first tools for Linux, Android, and MIDI hardware.",
+    heroLead: "At Avanzit Tecnología S.A. since 2019, leading the Netcool development team since July 2020: probes, ObjectServer, Impact, Oracle, Solaris, and RHEL in 24×7 telecom operations. Outside work I build Wayslate (v0.11.0 on PyPI: a BYO-AI, BYO-Storage context framework), Ansible-managed Linux/ZFS NAS infrastructure over ZeroTier, and local-first tools for Linux, Android, and MIDI hardware.",
     ctaCore: "Flagship architecture",
     ctaCv: "View CV",
     profileKicker: "01 / EXPERIENCE",
@@ -394,7 +394,7 @@
 
   Object.assign(I18N.es, {
     docTitle: "Agustín Arce Martínez — Developer Team Leader · Netcool, Linux y Rust",
-    docDesc: "Agustín Arce Martínez (@RavenEibu). Jefe de equipo de desarrollo: monitoreo IBM Netcool, infraestructura RHEL/Solaris/Linux, Aucten v0.11.0 (framework BYO-AI / BYO-Storage en PyPI) y herramientas open-source para Linux.",
+    docDesc: "Agustín Arce Martínez (@RavenEibu). Jefe de equipo de desarrollo: monitoreo IBM Netcool, infraestructura RHEL/Solaris/Linux, Wayslate v0.11.0 (framework BYO-AI / BYO-Storage en PyPI) y herramientas open-source para Linux.",
     navProfile: "01.experiencia",
     navBench: "02.destacado",
     navLab: "03.lab",
@@ -403,7 +403,7 @@
     navSupport: "06.apoyar",
     location: "SAN LUIS, AR · DEVELOPER TEAM LEADER · 7+ AÑOS",
     heroSignature: "Líder de equipo Netcool. Linux, Rust y herramientas para agentes.",
-    heroLead: "En Avanzit Tecnología S.A. desde 2019, al frente del equipo de desarrollo Netcool desde julio de 2020: probes, ObjectServer, Impact, Oracle, Solaris y RHEL en operación telecom 24×7. Fuera del trabajo construyo Aucten (v0.11.0 en PyPI: framework de contexto BYO-AI y BYO-Storage), infraestructura Linux y NAS ZFS sobre ZeroTier con Ansible, y herramientas locales para Linux, Android y hardware MIDI.",
+    heroLead: "En Avanzit Tecnología S.A. desde 2019, al frente del equipo de desarrollo Netcool desde julio de 2020: probes, ObjectServer, Impact, Oracle, Solaris y RHEL en operación telecom 24×7. Fuera del trabajo construyo Wayslate (v0.11.0 en PyPI: framework de contexto BYO-AI y BYO-Storage), infraestructura Linux y NAS ZFS sobre ZeroTier con Ansible, y herramientas locales para Linux, Android y hardware MIDI.",
     ctaCore: "Arquitectura destacada",
     ctaCv: "Ver CV",
     profileKicker: "01 / EXPERIENCIA",
@@ -669,7 +669,7 @@
       ["kv-arr", "languages", ['"Python"', '"Bash"', '"Perl"', '"Rust"', '"C"', '"Kotlin"', '"Java"', '"JS"']],
       ["blank"],
       ["sec", "[building]"],
-      ["kv", "flagship", '"Aucten (v0.11.0 · PyPI)"'],
+      ["kv", "flagship", '"Wayslate (v0.11.0 · PyPI)"'],
       ["kv-arr", "tools", ['"Specula"', '"OxideMD"']],
       ["kv", "education", '"UTN · TUP (2025-2027)"'],
       ["blank"],
@@ -686,12 +686,12 @@
       ["blank"],
       ["sec", "[infrastructure]"],
       ["kv-arr", "storage_net", ['"ZFS"', '"ZeroTier"', '"Ansible Vault"']],
-      ["kv-arr", "ai_systems", ['"Aucten"', '"BYO-AI"', '"Local 27B+ LLMs"']],
+      ["kv-arr", "ai_systems", ['"Wayslate"', '"BYO-AI"', '"Local 27B+ LLMs"']],
       ["kv-arr", "languages", ['"Rust"', '"Python"', '"C"', '"Bash"', '"Kotlin"']]
     ];
 
     const PROJECTS_LIST = [
-      ["FW-00", "Aucten", "BYO-AI / BYO-Storage context framework (PyPI v0.11.0)", "https://raveneibu.github.io/aucten/"],
+      ["FW-00", "Wayslate", "BYO-AI / BYO-Storage context framework (PyPI v0.11.0)", "https://raveneibu.github.io/wayslate/"],
       ["SYS-01", "TabPad", "Android tablet -> native Linux multitouch trackpad", "https://github.com/RavenEibu/tabpad"],
       ["SIG-01", "Choco Editor", "Zero-install Web MIDI editor for M-VAVE Chocolate", "https://raveneibu.github.io/choco-editor/"],
       ["SIG-02", "Sony INZONE Buds", "PipeWire integration & GTK4 Game/Chat mixer", "https://github.com/RavenEibu/sony-inzone-buds-linux"],
@@ -704,7 +704,7 @@
 
     const VIRTUAL_FILES = [
       "profile.toml",
-      "aucten.md",
+      "wayslate.md",
       "stack.toml",
       "projects.txt",
       "contact.txt",
@@ -713,7 +713,7 @@
     ];
 
     const BASE_CMDS = [
-      "help", "ls", "ll", "cat", "profile", "aucten", "stack",
+      "help", "ls", "ll", "cat", "profile", "wayslate", "stack",
       "projects", "cv", "contact", "whoami", "uname", "pwd",
       "theme", "lang", "clear"
     ];
@@ -802,25 +802,25 @@
       return pre;
     }
 
-    function renderAucten() {
+    function renderWayslate() {
       const pre = document.createElement("pre");
       pre.className = "term-pre";
-      pre.appendChild(span("tk-sec", "# Aucten v0.11.0 (flagship · live on PyPI)\n"));
+      pre.appendChild(span("tk-sec", "# Wayslate v0.11.0 (flagship · live on PyPI)\n"));
       pre.appendChild(document.createTextNode(
         currentLang === "es"
           ? "Tu sistema de conocimiento, reglas y aprendizaje para cualquier IA\ny cualquier almacenamiento (Git, Google Drive, Notion, local, S3).\n\n"
           : "Your knowledge, rules, and learning system for any AI\nand any storage (Git, Google Drive, Notion, local, S3).\n\n"
       ));
       pre.appendChild(span("tk-key", "install   "));
-      pre.appendChild(document.createTextNode("pipx install aucten  (Python 3.11+, zero runtime deps)\n"));
+      pre.appendChild(document.createTextNode("pipx install wayslate  (Python 3.11+, zero runtime deps)\n"));
       pre.appendChild(span("tk-key", "docs      "));
-      pre.appendChild(link("https://raveneibu.github.io/aucten/", "raveneibu.github.io/aucten/", true));
+      pre.appendChild(link("https://raveneibu.github.io/wayslate/", "raveneibu.github.io/wayslate/", true));
       pre.appendChild(document.createTextNode("\n"));
       pre.appendChild(span("tk-key", "pypi      "));
-      pre.appendChild(link("https://pypi.org/project/aucten/", "pypi.org/project/aucten/", true));
+      pre.appendChild(link("https://pypi.org/project/wayslate/", "pypi.org/project/wayslate/", true));
       pre.appendChild(document.createTextNode("\n"));
       pre.appendChild(span("tk-key", "repo      "));
-      pre.appendChild(link("https://github.com/RavenEibu/aucten", "github.com/RavenEibu/aucten", true));
+      pre.appendChild(link("https://github.com/RavenEibu/wayslate", "github.com/RavenEibu/wayslate", true));
       pre.appendChild(document.createTextNode("\n"));
       pre.appendChild(span("tk-key", "section   "));
       pre.appendChild(link("#core", "Jump to #core ->", false));
@@ -873,7 +873,7 @@
       const rows = currentLang === "es" ? [
         ["cat profile.toml", "ver el TOML real del perfil"],
         ["ls", "listar archivos virtuales"],
-        ["aucten", "resumen del framework Aucten"],
+        ["wayslate", "resumen del framework Wayslate"],
         ["stack", "stack técnico en formato TOML"],
         ["projects", "índice de repositorios públicos"],
         ["cv", "CV online y descargas PDF (EN / ES)"],
@@ -883,7 +883,7 @@
       ] : [
         ["cat profile.toml", "print valid profile.toml"],
         ["ls", "list virtual files"],
-        ["aucten", "Aucten framework overview"],
+        ["wayslate", "Wayslate framework overview"],
         ["stack", "production & personal stack (TOML)"],
         ["projects", "public repositories index"],
         ["cv", "online CV & PDF downloads (EN / ES)"],
@@ -905,7 +905,7 @@
       }
       return textPre(
         "-rw-r--r--  1 raveneibu  581B  profile.toml\n" +
-        "-rw-r--r--  1 raveneibu  412B  aucten.md\n" +
+        "-rw-r--r--  1 raveneibu  412B  wayslate.md\n" +
         "-rw-r--r--  1 raveneibu  348B  stack.toml\n" +
         "-rw-r--r--  1 raveneibu  620B  projects.txt\n" +
         "-rw-r--r--  1 raveneibu  142B  contact.txt\n" +
@@ -943,8 +943,8 @@
       if (cmd === "cat") {
         if (!arg || arg === "profile.toml" || arg === "./profile.toml") {
           appendEntry(trimmed, renderTomlPre(PROFILE_TOML_LINES));
-        } else if (arg === "aucten.md") {
-          appendEntry(trimmed, renderAucten());
+        } else if (arg === "wayslate.md") {
+          appendEntry(trimmed, renderWayslate());
         } else if (arg === "stack.toml") {
           appendEntry(trimmed, renderTomlPre(STACK_TOML_LINES));
         } else if (arg === "projects.txt") {
@@ -962,8 +962,8 @@
         appendEntry(trimmed, renderTomlPre(PROFILE_TOML_LINES));
         return;
       }
-      if (cmd === "aucten") {
-        appendEntry(trimmed, renderAucten());
+      if (cmd === "wayslate") {
+        appendEntry(trimmed, renderWayslate());
         return;
       }
       if (cmd === "stack") {

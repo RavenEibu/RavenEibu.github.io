@@ -15,7 +15,7 @@ hardening = ["Ansible Vault", "ZeroTier SSH", "udev"]
 languages = ["Python", "Bash", "Perl", "Rust", "C", "Kotlin", "Java", "JS"]
 
 [building]
-flagship = "Aucten (v0.11.0 · PyPI)"
+flagship = "Wayslate (v0.11.0 · PyPI)"
 tools = ["Specula", "OxideMD"]
 education = "UTN · TUP (2025-2027)"
 
