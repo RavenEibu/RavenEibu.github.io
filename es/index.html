@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agustín Arce Martínez, desarrollador de software</title>
+<meta name="description" content="Herramientas para Linux y para trabajar con IA. Wayslate, TabPad, Choco Editor y otros proyectos de Agustín Arce Martínez.">
+<link rel="canonical" href="https://raveneibu.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://raveneibu.github.io/">
+<link rel="alternate" hreflang="es" href="https://raveneibu.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://raveneibu.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raveneibu.github.io/es/">
+<meta property="og:title" content="Agustín Arce Martínez, desarrollador de software">
+<meta property="og:description" content="Herramientas para Linux y para trabajar con IA. Wayslate, TabPad, Choco Editor y otros proyectos de Agustín Arce Martínez.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://raveneibu.github.io/assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Modelo 3D de una mesa de trabajo, de noche: notebook con una terminal, monitor, pedalera, joystick violeta y cables.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070607">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/saira-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/adwaita-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "@id": "https://raveneibu.github.io/#profile",
+ "url": "https://raveneibu.github.io/es/",
+ "inLanguage": "es",
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://raveneibu.github.io/#agustin",
+  "name": "Agustín Arce Martínez",
+  "alternateName": "RavenEibu",
+  "jobTitle": "Líder de equipo de desarrollo de software",
+  "email": "mailto:arcemartinez.agustin@gmail.com",
+  "knowsLanguage": [
+   "es",
+   "en"
+  ],
+  "knowsAbout": [
+   "IBM Netcool",
+   "Linux",
+   "Red Hat Enterprise Linux",
+   "Solaris",
+   "Oracle Database",
+   "MySQL",
+   "ZFS",
+   "Ansible",
+   "Python",
+   "Bash",
+   "Perl",
+   "SQL",
+   "Rust",
+   "Open source"
+  ],
+  "sameAs": [
+   "https://github.com/RavenEibu",
+   "https://ko-fi.com/raveneibu",
+   "https://cafecito.app/raveneibu"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#wayslate">Ir al contenido</a>
+<header class="top">
+<nav class="nav" aria-label="Secciones"><b>Agustín Arce Martínez</b><a href="#wayslate">Wayslate</a><a href="#hechas">Proyectos</a><a href="#yo">Sobre mí</a><a href="https://github.com/RavenEibu">GitHub</a><a href="../?lang=en" hreflang="en" lang="en" data-idioma="en">English</a></nav>
+<div class="di"><h1>Desarrollo herramientas para Linux y para trabajar con IA</h1><p>Cada punto de la imagen abre uno de mis proyectos.</p></div>
+<div class="esc" id="esc"><div class="cua" id="cua"><img src="../assets/img/mesa.webp" width="1920" height="1080" alt="Modelo 3D de una mesa de trabajo, de noche: notebook con una terminal, monitor, pedalera, joystick violeta y cables."></div></div>
+<div class="caja"><div aria-live="polite"><small id="q">Notebook</small><h2 id="n">Wayslate</h2><p id="p">Guarda en archivos de texto el contexto que necesita una IA: notas, reglas y decisiones. <a href="#wayslate">Ver Wayslate</a></p></div><div class="pas"><button type="button" id="ant">Anterior</button><button type="button" id="sig">Siguiente</button></div></div>
+</header>
+<main>
+<section class="b" id="wayslate"><div class="w"><div class="t"><h2>Wayslate</h2>
+<p>Un chat nuevo con una IA no sabe lo que se decidió en el anterior. Wayslate guarda las notas, las reglas y las decisiones en archivos de texto, y el asistente los lee antes de empezar.</p>
+<p>Los archivos pueden estar en Git, en una carpeta local, en Google Drive, Dropbox, Notion, Nextcloud o S3.</p>
+<p>Las respuestas citan el archivo y las líneas de donde sale el dato. Si el archivo cambia, la verificación de esa cita da false.</p>
+<p><a href="https://github.com/RavenEibu/wayslate">Código y documentación en GitHub</a>, con licencia Apache 2.0.</p>
+<p class="lk"><a href="https://raveneibu.github.io/wayslate/">Sitio de Wayslate</a><a href="https://pypi.org/project/wayslate/">Paquete en PyPI</a></p></div>
+<div><div class="pan"><span>CONTEXT.md</span><pre id="f">## CURRENT
+The lanternfish rehearsal is on <b>Friday</b>.</pre></div>
+<div class="pan"><span>Respuesta de la IA</span><pre>It is on Friday
+[rehearsal:CONTEXT.md:L1-L2@wt-d1aeeb24]</pre></div>
+<div class="pan"><span>Verificación</span><pre>$ wayslate ask --check ~/answer.md
+"citations_valid": <b class="ok" id="v">true</b></pre></div>
+<div class="pie"><button type="button" class="cam" id="cam" aria-pressed="false" data-cambiar="Cambiar viernes por lunes" data-volver="Volver a viernes">Cambiar viernes por lunes</button><span>Ejemplo del README.</span></div></div></div></section>
+<section class="b" id="hechas"><div class="w"><h2>Otros proyectos</h2>
+<div class="g" id="project-tabpad"><div><h3><a href="https://github.com/RavenEibu/tabpad">TabPad</a></h3><p>Convierte una tablet Android en el touchpad de una computadora con Linux. Reconoce hasta diez dedos y los gestos de GNOME.</p></div><dl><div><dt>Wi-Fi</dt><dd>Detecta la computadora sin escribir la IP.</dd></div><div><dt>Cable USB</dt><dd>La tablet se carga durante el uso.</dd></div><div><dt>Bluetooth</dt><dd>Funciona sin red y sin cable.</dd></div></dl></div>
+<ul class="gr">
+<li id="project-choco-editor"><h3><a href="https://github.com/RavenEibu/choco-editor">Choco Editor</a></h3><p>Configura el pedal MIDI M-VAVE Chocolate desde el navegador. <a href="https://raveneibu.github.io/choco-editor/">Abrir el editor</a></p></li>
+<li id="project-sony-inzone-buds-linux"><h3><a href="https://github.com/RavenEibu/sony-inzone-buds-linux">Sony INZONE Buds for Linux</a></h3><p>Integra los auriculares con PipeWire y agrega un control de balance entre juego y chat.</p></li>
+<li id="project-gnome-scale-duel"><h3><a href="https://github.com/RavenEibu/gnome-scale-duel">gnome-scale-duel</a></h3><p>Compara escalas de pantalla de GNOME en un torneo a ciegas.</p></li>
+<li id="project-pixels-wallpaper-generator"><h3><a href="https://github.com/RavenEibu/pixels-wallpaper-generator">Pixels Wallpaper Generator</a></h3><p>Genera fondos de pantalla 8K en pixel art. La misma semilla da siempre la misma imagen.</p></li>
+<li id="project-eva-noctis"><h3><a href="https://github.com/RavenEibu/eva-noctis">EVA Noctis</a></h3><p>28 temas de color para VS Code, kitty y Ghostty, inspirados en Evangelion.</p></li>
+<li id="project-asus-microphone-mute-light-driver"><h3 id="project-asus-fan-control-driver"><a href="https://github.com/RavenEibu/asus-microphone-mute-light-driver">ASUS Mic-Mute LED</a> y <a href="https://github.com/RavenEibu/asus-fan-control-driver">ASUS Max Fan</a></h3><p>Para notebooks ASUS con Linux. El primero sincroniza la luz de la tecla de silencio con el micrófono. El segundo pone los ventiladores al máximo sin usar sudo cada vez.</p></li>
+</ul></div></section>
+<section class="b" id="yo"><div class="w"><div class="t"><h2>Sobre mí</h2>
+<p>Desde 2020 lidero un equipo de desarrollo para monitoreo de redes de telecomunicaciones. Escribimos las reglas que agrupan las alarmas de una misma falla y abren el ticket.</p>
+<p>Trabajo con Python, Bash, Perl, SQL y Rust. También administro mis propios servidores Linux.</p>
+<p><a href="../cv.html?lang=es">Experiencia, formación y CV</a></p></div>
+<img src="../assets/img/noche.webp" width="1440" height="1080" loading="lazy" alt="La misma mesa desde otro ángulo, con la notebook adelante y el monitor atrás."></div></section>
+</main>
+<footer><div class="w"><h2>Contacto</h2><nav aria-label="Contacto"><a href="mailto:arcemartinez.agustin@gmail.com">arcemartinez.agustin@gmail.com</a><a href="https://github.com/RavenEibu">github.com/RavenEibu</a><a href="https://ko-fi.com/raveneibu">Ko-fi</a><a href="https://cafecito.app/raveneibu">Cafecito</a></nav></div><p class="w fin">Las imágenes son un modelo 3D de mi mesa. El mapa y lo que muestra el monitor son inventados.</p></footer>
+<script type="application/json" id="datos">{"base":"../","puntos":[{"id":"mac","objeto":"Notebook","nombre":"Wayslate","texto":"Guarda en archivos de texto el contexto que necesita una IA: notas, reglas y decisiones.","href":"#wayslate","enlace":"Ver Wayslate"},{"id":"cuatro","objeto":"Pedal MIDI M-VAVE Chocolate","nombre":"Choco Editor","texto":"Página para configurar los botones del pedal. Funciona en Chrome, Edge y Firefox, sin instalar nada.","href":"https://github.com/RavenEibu/choco-editor","enlace":"Ver el repo"},{"id":"buds","objeto":"Auriculares","nombre":"Sony INZONE Buds for Linux","texto":"Muestra el audio de juego, el chat y el micrófono como dispositivos separados en Linux.","href":"https://github.com/RavenEibu/sony-inzone-buds-linux","enlace":"Ver el repo"},{"id":"monitor","objeto":"Monitor","nombre":"gnome-scale-duel","texto":"Aplica dos escalas de pantalla en GNOME, sin decir cuál es cada una, y hay que elegir la que se ve mejor.","href":"https://github.com/RavenEibu/gnome-scale-duel","enlace":"Ver el repo"},{"id":"gabinete","objeto":"Gabinete","nombre":"Servidores propios","texto":"Configuro mis equipos Linux y el servidor de archivos con Ansible. Las copias de seguridad son automáticas."}],"pos":[{"mac":[46.6,65.4],"cuatro":[69.8,63.6],"buds":[37.8,71.9],"monitor":[31.4,41.3],"gabinete":[76.4,80.8]},{"mac":[46.7,65.3],"cuatro":[70.3,63.8],"buds":[38,71.6],"monitor":[31.6,41.1],"gabinete":[77.1,81.2]},{"mac":[46.8,65.2],"cuatro":[70.8,64.1],"buds":[38.1,71.3],"monitor":[31.8,40.9],"gabinete":[77.7,81.8]},{"mac":[46.9,65.1],"cuatro":[71.3,64.4],"buds":[38.3,71],"monitor":[32,40.8],"gabinete":[78.4,82.3]},{"mac":[47,65],"cuatro":[71.8,64.7],"buds":[38.5,70.8],"monitor":[32.2,40.7],"gabinete":[79.1,83]},{"mac":[47.1,65],"cuatro":[72.4,65.0],"buds":[38.7,70.5],"monitor":[32.5,40.5],"gabinete":[79.8,83.7]},{"mac":[47.2,64.9],"cuatro":[72.9,65.4],"buds":[38.9,70.3],"monitor":[32.7,40.4],"gabinete":[80.5,84.4]},{"mac":[47.3,64.9],"cuatro":[73.4,65.8],"buds":[39,70.1],"monitor":[33,40.3],"gabinete":[81.2,85.3]},{"mac":[47.4,64.8],"cuatro":[74,66.3],"buds":[39.2,69.9],"monitor":[33.2,40.2],"gabinete":[82,86.2]},{"mac":[47.5,64.8],"cuatro":[74.5,66.8],"buds":[39.4,69.7],"monitor":[33.5,40.1],"gabinete":[82.7,87.1]},{"mac":[47.6,64.8],"cuatro":[75,67.3],"buds":[39.6,69.6],"monitor":[33.8,40],"gabinete":[83.5,88.1]},{"mac":[47.7,64.8],"cuatro":[75.6,67.8],"buds":[39.8,69.4],"monitor":[34.1,40],"gabinete":[84.3,89.2]},{"mac":[47.8,64.8],"cuatro":[76.1,68.4],"buds":[40,69.3],"monitor":[34.3,39.9],"gabinete":[85.1,90.4]}]}</script>
+<script src="../site.js"></script>
+</body>
+</html>

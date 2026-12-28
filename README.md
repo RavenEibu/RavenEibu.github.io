@@ -1,5 +1,11 @@
 # RavenEibu.github.io
 
-Personal open-source portfolio hosted on GitHub Pages: **https://raveneibu.github.io/**
+Personal site of Agustín Arce Martínez, hosted on GitHub Pages: **https://raveneibu.github.io/**
 
-Showcases public projects by Agustín Arce Martínez (`@RavenEibu`) across Linux hardware drivers, Android, Web MIDI, PipeWire audio, and OLED themes.
+- `index.html`: home page in English
+- `es/index.html`: home page in Spanish
+- `cv.html`: experience, education and CV in both languages, with the PDF files in `assets/`
+- `site.css` and `site.js`: styles and code for the home pages
+- `cv.css` and `cv.js`: styles and code for the CV
+
+The site has no build step, loads nothing from other domains and has no analytics. The pictures in `assets/img/` are a 3D model of a desk.
