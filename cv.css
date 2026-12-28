@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Cormorant Garamond";
-  src: url("assets/fonts/cormorant-garamond-var.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Saira";
+  src: url("assets/fonts/saira-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -16,7 +16,7 @@
 
 :root {
   color-scheme: dark;
-  --font-display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-display: Saira, "Adwaita Sans", system-ui, sans-serif;
   --font-body: "Adwaita Sans", Inter, system-ui, sans-serif;
   --bg: #070607;
   --surface: #070607;
@@ -46,14 +46,14 @@ a:hover { color: var(--sys); }
 
 .sheet { max-width: 1020px; margin: 0 auto; padding: clamp(36px, 6vw, 72px) 20px 72px; }
 .cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
-.cv-name { margin: 0; font: 700 clamp(38px, 5vw, 60px)/1.02 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.cv-name { margin: 0; font: 700 clamp(32px, 4.2vw, 50px)/1.1 var(--font-display); letter-spacing: -0.005em; text-wrap: balance; }
 .cv-headline { margin: 10px 0 0; font-size: 18px; color: var(--muted); }
 .cv-meta { font-style: normal; display: flex; flex-direction: column; font-size: 15px; color: var(--soft); }
 .cv-meta a { padding: 2px 0; }
 .cv-lead { margin: 0; max-width: 68ch; }
 .cv-perfil { margin: 28px 0 8px; }
 .cv-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px 32px; padding-top: 28px; margin-top: 36px; border-top: 1px solid var(--line); }
-.cv-label { margin: 0; font: 700 28px/1.1 var(--font-display); }
+.cv-label { margin: 0; font: 700 22px/1.2 var(--font-display); }
 .cv-content { min-width: 0; }
 .cv-item + .cv-item { margin-top: 28px; }
 .cv-item h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; line-height: 1.4; }
@@ -107,7 +107,7 @@ a:hover { color: var(--sys); }
   .cv-head, .cv-meta, .cv-row, .cv-skills { display: block; }
   .cv-head { padding-bottom: 1.2mm; break-inside: avoid; }
   .cv-perfil { margin: 1mm 0 0; }
-  .cv-name { font: 700 24pt/1.05 var(--font-display); }
+  .cv-name { font: 700 20pt/1.1 var(--font-display); }
   .cv-headline { margin: 1mm 0; font: 600 10.5pt/1.25 var(--font-body); font-style: normal; }
   .cv-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0; }
   .cv-meta, .cv-status, .cv-sub { font-size: 8.8pt; }
@@ -130,7 +130,7 @@ a:hover { color: var(--sys); }
   a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
   .cv-lead, .cv-item ul, .cv-projects, .cv-edu { max-width: none; }
   .cv-projects, .cv-edu { padding-left: 0; }
-  .cv-label { font-size: 15pt; margin: 0 0 1.6mm; }
+  .cv-label { font-size: 12.5pt; margin: 0 0 1.6mm; }
   .cv-row { margin-top: 5mm; padding-top: 3mm; }
   .cv-perfil { margin: 3mm 0 0; }
   .cv-item + .cv-item { margin-top: 4mm; }
